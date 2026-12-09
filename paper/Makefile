@@ -3,16 +3,16 @@ DEPS = layout.tex refs.bib $(wildcard ../figures/*.png)
 
 .PHONY: all en zh clean
 all: en zh
-en: porous_frontier_en.pdf
-zh: porous_frontier_zh.pdf
+en: llm_political_economy_en.pdf
+zh: llm_political_economy_zh.pdf
 
-porous_frontier_en.pdf: main_en.tex $(DEPS)
-	$(LATEXMK) -jobname=porous_frontier_en main_en.tex
+llm_political_economy_en.pdf: main_en.tex $(DEPS)
+	$(LATEXMK) -jobname=llm_political_economy_en main_en.tex
 
-porous_frontier_zh.pdf: main_zh.tex $(DEPS)
-	$(LATEXMK) -jobname=porous_frontier_zh main_zh.tex
+llm_political_economy_zh.pdf: main_zh.tex $(DEPS)
+	$(LATEXMK) -jobname=llm_political_economy_zh main_zh.tex
 
 clean:
-	latexmk -c -jobname=porous_frontier_en main_en.tex
-	latexmk -c -jobname=porous_frontier_zh main_zh.tex
-	$(RM) $(foreach edition,en zh,$(addprefix porous_frontier_$(edition),.bbl .bcf-SAVE-ERROR .bbl-SAVE-ERROR .synctex.gz))
+	latexmk -c -jobname=llm_political_economy_en main_en.tex
+	latexmk -c -jobname=llm_political_economy_zh main_zh.tex
+	$(RM) $(foreach edition,en zh,$(addprefix llm_political_economy_$(edition),.bbl .bcf-SAVE-ERROR .bbl-SAVE-ERROR .synctex.gz))

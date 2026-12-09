@@ -1,6 +1,6 @@
 # 03 · Compute–Data Structural Isomorphism: Why Silicon Smuggling and Token Arbitrage Share One Blueprint
 
-> *Part 3 of Porous Frontier · [中文版](../zh/03_compute_data_isomorphism.md) · Prev: [02 · Four Interlocking Data Conduits](02_four_data_conduits.md) · Next: [04 · Institutional Risk & The Porous-Wall Paradox](04_porous_wall_paradox.md)*
+> *Part 3 of LLM Political Economy · [中文版](../zh/03_compute_data_isomorphism.md) · Prev: [02 · Four Interlocking Data Conduits](02_four_data_conduits.md) · Next: [04 · Institutional Risk & The Porous-Wall Paradox](04_porous_wall_paradox.md)*
 
 ![Compute Enforcement Timeline and Four-Chain Structural Isomorphism](../../figures/fig3_compute_data_isomorphism.png)
 

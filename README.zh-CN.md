@@ -1,9 +1,9 @@
-# Porous Frontier · 多孔前沿
+# LLM Political Economy · 大模型政治经济学
 
-**2026 前沿 AI 供应链的行业 Beta、结构同构与治理悖论**
+**多孔前沿：2026 前沿 AI 的供应链、算力套利与制度边界**
 
 > [English README](README.md) · [一手证据总账（EN）](docs/EVIDENCE_LEDGER.md) · 姊妹实证仓库：[`llm-osteology`](https://github.com/starfield17/llm-osteology)  
-> 证据截止日期：**2026 年 12 月 8 日** · 完整双语专著 PDF：[English PDF](paper/porous_frontier_en.pdf) · [简体中文 PDF](paper/porous_frontier_zh.pdf)
+> 证据截止日期：**2026 年 12 月 8 日** · 完整双语专著 PDF：[English PDF](paper/llm_political_economy_en.pdf) · [简体中文 PDF](paper/llm_political_economy_zh.pdf)
 
 ---
 

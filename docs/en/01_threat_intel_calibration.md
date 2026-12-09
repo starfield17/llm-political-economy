@@ -1,6 +1,6 @@
 # 01 · Calibrating Threat Intelligence: Reading Security Disclosures Without Credulity or Cynicism
 
-> *Part 1 of Porous Frontier · [中文版](../zh/01_threat_intel_calibration.md) · [Overview](../../README.md) · Next: [02 · Four Interlocking Data Conduits](02_four_data_conduits.md)*
+> *Part 1 of LLM Political Economy · [中文版](../zh/01_threat_intel_calibration.md) · [Overview](../../README.md) · Next: [02 · Four Interlocking Data Conduits](02_four_data_conduits.md)*
 
 ![Threat Intelligence Landscape and Evidentiary Calibration](../../figures/fig1_threat_intel_landscape.png)
 

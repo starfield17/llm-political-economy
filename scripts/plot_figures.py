@@ -1,4 +1,4 @@
-"""Render the five print figures from the frozen Porous Frontier evidence."""
+"""Render the five print figures from the frozen LLM Political Economy evidence."""
 import json
 from pathlib import Path
 
@@ -36,7 +36,7 @@ class Plate:
         self.ax.set_axis_off()
         self.labels = []
         self.line(5, 5, 95, 5, NAVY, 2)
-        self.t(5, 7, f"POROUS FRONTIER  /  FIGURE {number:02}", 13, NAVY, True)
+        self.t(5, 7, f"LLM POLITICAL ECONOMY  /  FIGURE {number:02}", 13, NAVY, True)
         self.t(5, 11, title, 28, NAVY, True)
         self.t(5, 17.8, subtitle, 14, SLATE)
 
@@ -363,7 +363,7 @@ def bridge():
               "Public supply-chain evidence motivates tests of the fingerprints measured by llm-osteology.")
     p.panel(22, "A", "Macro evidence and micro measurements", "CORRELATES AND TESTS")
     p.t(6.5, 28.5, "MODEL", 11, SLATE, True)
-    p.t(25, 28.5, "MACRO  /  POROUS FRONTIER", 11, SLATE, True)
+    p.t(25, 28.5, "MACRO  /  LLM POLITICAL ECONOMY", 11, SLATE, True)
     p.t(62, 28.5, "MICRO  /  LLM-OSTEOLOGY", 11, SLATE, True)
     rows = M["llm_osteology_micro_bridge"]
     zhipu = M["anthropic_sept_2026_campaigns"][3]["exchanges_min_millions"]

@@ -1,9 +1,9 @@
-# Porous Frontier
+# LLM Political Economy
 
-**Industry Beta, Compute–Data Isomorphism, and the Governance Paradox of the 2026 Frontier AI Supply Chain**
+**The Porous Frontier of 2026 AI Supply Chains, Compute Arbitrage, and Institutional Governance**
 
 > [简体中文版 README](README.zh-CN.md) · [Master Evidence Ledger (61 Verified Sources)](docs/EVIDENCE_LEDGER.md) · Sister empirical repo: [`llm-osteology`](https://github.com/starfield17/llm-osteology)  
-> Evidence cutoff: **8 December 2026** · Compiled bilingual monograph PDFs: [English PDF](paper/porous_frontier_en.pdf) · [简体中文 PDF](paper/porous_frontier_zh.pdf)
+> Evidence cutoff: **8 December 2026** · Compiled bilingual monograph PDFs: [English PDF](paper/llm_political_economy_en.pdf) · [简体中文 PDF](paper/llm_political_economy_zh.pdf)
 
 ---
 

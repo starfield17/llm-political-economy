@@ -1,6 +1,6 @@
 # 02 · Four Interlocking Data Conduits: How Commercial Gravity Crosses Borders
 
-> *Part 2 of Porous Frontier · [中文版](../zh/02_four_data_conduits.md) · Prev: [01 · Calibrating Threat Intelligence](01_threat_intel_calibration.md) · Next: [03 · Compute–Data Structural Isomorphism](03_compute_data_isomorphism.md)*
+> *Part 2 of LLM Political Economy · [中文版](../zh/02_four_data_conduits.md) · Prev: [01 · Calibrating Threat Intelligence](01_threat_intel_calibration.md) · Next: [03 · Compute–Data Structural Isomorphism](03_compute_data_isomorphism.md)*
 
 ![Data Supply-Chain Financial Divergence, Global Expert Pay, and Controlled Audits](../../figures/fig2_data_supply_economics.png)
 

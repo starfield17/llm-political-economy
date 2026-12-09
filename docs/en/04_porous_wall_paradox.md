@@ -1,6 +1,6 @@
 # 04 · Institutional Risk & The Porous-Wall Paradox: Accountability, Proportionality, and Blanket Bans
 
-> *Part 4 of Porous Frontier · [中文版](../zh/04_porous_wall_paradox.md) · Prev: [03 · Compute–Data Structural Isomorphism](03_compute_data_isomorphism.md) · Next: [05 · Micro-Level Shadows, Blanks & Falsification](05_micro_bridge_and_falsification.md)*
+> *Part 4 of LLM Political Economy · [中文版](../zh/04_porous_wall_paradox.md) · Prev: [03 · Compute–Data Structural Isomorphism](03_compute_data_isomorphism.md) · Next: [05 · Micro-Level Shadows, Blanks & Falsification](05_micro_bridge_and_falsification.md)*
 
 ![The Porous-Wall Adverse Selection Mechanism vs. Behavior-Targeted Governance](../../figures/fig4_porous_wall_paradox.png)
 

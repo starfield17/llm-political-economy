@@ -1,6 +1,6 @@
-# Porous Frontier — Master Evidence Ledger
+# LLM Political Economy — Master Evidence Ledger
 
-> *Primary-source reference dossier for [Porous Frontier](../README.md) · [中文总览](../README.zh-CN.md) · Sister empirical repo: [`llm-osteology`](https://github.com/starfield17/llm-osteology) · Evidence cutoff: **8 December 2026***
+> *Primary-source reference dossier for [LLM Political Economy](../README.md) · [中文总览](../README.zh-CN.md) · Sister empirical repo: [`llm-osteology`](https://github.com/starfield17/llm-osteology) · Evidence cutoff: **8 December 2026***
 
 ## Scope & Evidence Standard
 

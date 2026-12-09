@@ -1,6 +1,6 @@
 # 04 · 制度风险与多孔高墙的悖论：评威权约束与一刀切封禁的手段边界
 
-> *Porous Frontier 第四篇 · [English Version](../en/04_porous_wall_paradox.md) · 上一篇：[03 · 算力与数据的结构同构](03_compute_data_isomorphism.md) · 下一篇：[05 · 微观残影、空白账册与反证条件](05_micro_bridge_and_falsification.md)*
+> *LLM Political Economy 第四篇 · [English Version](../en/04_porous_wall_paradox.md) · 上一篇：[03 · 算力与数据的结构同构](03_compute_data_isomorphism.md) · 下一篇：[05 · 微观残影、空白账册与反证条件](05_micro_bridge_and_falsification.md)*
 
 ![多孔高墙的逆向筛选机制与精准治理对照](../../figures/fig4_porous_wall_paradox.png)
 

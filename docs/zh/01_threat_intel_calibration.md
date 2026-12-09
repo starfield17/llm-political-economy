@@ -1,6 +1,6 @@
 # 01 · 怎么读懂威胁情报：校准标尺，而非轻信或犬儒
 
-> *Porous Frontier 第一篇 · [English Version](../en/01_threat_intel_calibration.md) · [中文总览](../../README.zh-CN.md) · 下一篇：[02 · 四条纠缠的数据管道](02_four_data_conduits.md)*
+> *LLM Political Economy 第一篇 · [English Version](../en/01_threat_intel_calibration.md) · [中文总览](../../README.zh-CN.md) · 下一篇：[02 · 四条纠缠的数据管道](02_four_data_conduits.md)*
 
 ![威胁情报全景与取证校准](../../figures/fig1_threat_intel_landscape.png)
 

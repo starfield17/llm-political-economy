@@ -1,6 +1,6 @@
 # 03 · 算力走私与数据套利的结构同构
 
-> *Porous Frontier 第三篇 · [English Version](../en/03_compute_data_isomorphism.md) · 上一篇：[02 · 四条纠缠的数据管道](02_four_data_conduits.md) · 下一篇：[04 · 制度风险与多孔高墙的悖论](04_porous_wall_paradox.md)*
+> *LLM Political Economy 第三篇 · [English Version](../en/03_compute_data_isomorphism.md) · 上一篇：[02 · 四条纠缠的数据管道](02_four_data_conduits.md) · 下一篇：[04 · 制度风险与多孔高墙的悖论](04_porous_wall_paradox.md)*
 
 ![算力执法时间线与四链结构同构](../../figures/fig3_compute_data_isomorphism.png)
 

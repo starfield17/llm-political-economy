@@ -1,6 +1,6 @@
 # 02 · 四条纠缠的数据管道：商业规律如何穿越国界
 
-> *Porous Frontier 第二篇 · [English Version](../en/02_four_data_conduits.md) · 上一篇：[01 · 威胁情报的认识论校准](01_threat_intel_calibration.md) · 下一篇：[03 · 算力与数据的结构同构](03_compute_data_isomorphism.md)*
+> *LLM Political Economy 第二篇 · [English Version](../en/02_four_data_conduits.md) · 上一篇：[01 · 威胁情报的认识论校准](01_threat_intel_calibration.md) · 下一篇：[03 · 算力与数据的结构同构](03_compute_data_isomorphism.md)*
 
 ![数据供应链财务剪刀差、专家时薪与受控审计](../../figures/fig2_data_supply_economics.png)
 
