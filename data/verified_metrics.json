@@ -1,0 +1,94 @@
+{
+  "evidence_cutoff": "2026-12-08",
+  "notes": "All figures frozen from primary filings, threat reports, DOJ releases, Federal Register rules, and audited papers in docs/EVIDENCE_LEDGER.md. Never fabricate missing denominators.",
+  "anthropic_sept_2026_campaigns": [
+    {"lab": "Alibaba (Qwen)", "case_id": "GTG 16005", "exchanges_min_millions": 151.0, "window": "May–Jul 2026", "accounts_disclosed": ">3,500 peak / ~5,000 pool 1", "mode": "Direct proxy pool + CoT/RL-env", "shared_pool": true, "pages": "147–148", "grade": "T1"},
+    {"lab": "Moonshot (Kimi)", "case_id": "GTG-16002", "exchanges_min_millions": 23.0, "window": "May–Jul 2026", "accounts_disclosed": "5,380", "mode": "Live customer relay + CoT replay", "shared_pool": false, "pages": "148–149", "grade": "T1"},
+    {"lab": "DeepSeek", "case_id": "GTG-16001", "exchanges_min_millions": 12.1, "window": "14 days (Jul 2026)", "accounts_disclosed": "Undisclosed (overlap w/ Alibaba pool 2)", "mode": "Live coding-harness relay", "shared_pool": true, "pages": "149–150", "grade": "T1"},
+    {"lab": "Zhipu (Z.ai)", "case_id": "GTG-16006", "exchanges_min_millions": 3.4, "window": "17 days (Jun–Jul 2026)", "accounts_disclosed": "273 (10-day Opus 4.8 run)", "mode": "Offline CoT cleaner & GLM-5.3 grader", "shared_pool": false, "pages": "150–151", "grade": "T1"},
+    {"lab": "Xiaomi (MiMo)", "case_id": "GTG-16008", "exchanges_min_millions": 0.4, "window": "20 days (Mar–Apr 2026)", "accounts_disclosed": ">1,500", "mode": "Offline session replay & RL synthesis", "shared_pool": true, "pages": "151–152", "grade": "T1"},
+    {"lab": "SenseTime", "case_id": "GTG 16012", "exchanges_min_millions": null, "window": "Undisclosed", "accounts_disclosed": "Undisclosed", "mode": "Third-party transcript broker purchase", "shared_pool": false, "pages": "152–153", "grade": "T1"},
+    {"lab": "MiniMax", "case_id": "GTG 16003", "exchanges_min_millions": null, "window": "Undisclosed (Sep)", "accounts_disclosed": "Undisclosed (Sep)", "mode": "Affiliated shell proxy (US models only)", "shared_pool": false, "pages": "152–153", "grade": "T1"}
+  ],
+  "anthropic_feb_2026_earlier": {
+    "total_exchanges_min_millions": 16.0,
+    "accounts_approx": 24000,
+    "hydra_cluster_min": 20000,
+    "labs": [
+      {"lab": "MiniMax", "exchanges_min_millions": 13.0},
+      {"lab": "Moonshot", "exchanges_min_millions": 3.4},
+      {"lab": "DeepSeek", "exchanges_min_millions": 0.15}
+    ],
+    "grade": "T1"
+  },
+  "sec_424b4_revenue_share": {
+    "period": "9M ended 2026-09-30",
+    "low_pct": 5.0,
+    "high_pct": 7.0,
+    "scope": "Customers later found to violate usage policy or commercial terms (includes distillation alongside other violations; no China-only or lab split)",
+    "grade": "T1"
+  },
+  "openai_cyber_special_ops_2026": {
+    "date": "2026-02-01",
+    "province_operators_claimed": 300,
+    "tactics_claimed_min": 100,
+    "foreign_platforms_claimed_min": 300,
+    "western_posts_claimed_min": 50000,
+    "western_platforms_subset_min": 200,
+    "posts_over_300_engagements_max": 150,
+    "engagement_rate_upper_bound_pct": 0.3,
+    "pixiv_max_views": 108,
+    "youtube_max_views": 4,
+    "accounts_removed_claimed_approx": 200,
+    "local_models_claimed": ["DeepSeek-R1", "Qwen2.5", "YOLOv8"],
+    "grade": "T1"
+  },
+  "mainland_listed_vendors_rmb_millions": [
+    {"company": "Haitian Ruisheng (688787.SH)", "period": "FY2025", "revenue_m": 376.97, "net_profit_m": 14.12, "gross_margin_pct": 48.08, "gm_yoy_pp": -18.38, "ocf_m": 1.77, "grade": "T1"},
+    {"company": "Haitian Ruisheng (688787.SH)", "period": "H1 2026", "revenue_m": 191.88, "net_profit_m": 9.77, "gross_margin_pct": 49.10, "gm_yoy_pp": null, "ocf_m": 0.71, "grade": "T1"},
+    {"company": "Datatang (831428.NQ)", "period": "FY2025 (restated)", "revenue_m": 362.35, "net_profit_m": 57.35, "gross_margin_pct": 49.94, "gm_yoy_pp": null, "ocf_m": 36.12, "grade": "T1"},
+    {"company": "Datatang (831428.NQ)", "period": "H1 2026", "revenue_m": 180.32, "net_profit_m": 33.13, "gross_margin_pct": 54.12, "gm_yoy_pp": null, "ocf_m": 56.14, "grade": "T1"}
+  ],
+  "expert_pay_dispersion_usd_hr": [
+    {"label": "CN Commodity / Subcontracted (effective, low-end)", "low": 0.21, "high": 0.42, "note": "RMB 1.50–3.00/item anecdote (T3, not hourly); omitted from hourly bars"},
+    {"label": "Outlier Core Coding (India)", "low": 13.75, "high": 13.75, "grade": "T1", "region": "Global/Western platform"},
+    {"label": "Outlier General Coding (sampled)", "low": 15.0, "high": 30.0, "grade": "T1", "region": "Global/Western platform"},
+    {"label": "CN Lab Direct Expert (Alibaba posted, ~7.2 RMB/$)", "low": 6.9, "high": 138.9, "grade": "T2", "region": "Mainland China", "native": "RMB 50–1,000/hr"},
+    {"label": "CN PhD Contributor (self-reported realized)", "low": 13.9, "high": 41.7, "grade": "T3", "region": "Mainland China", "native": "RMB 100–300/hr"},
+    {"label": "Mercor Overall Listed", "low": 68.0, "high": 100.0, "grade": "T1", "region": "US/Western platform"},
+    {"label": "Mercor Software Engineering", "low": 70.0, "high": 120.0, "grade": "T1", "region": "US/Western platform"},
+    {"label": "Mercor Medical Specialists", "low": 150.0, "high": 172.5, "grade": "T1", "region": "US/Western platform"},
+    {"label": "Mercor Top Specialty Ceiling", "low": 172.5, "high": 350.0, "grade": "T1", "region": "US/Western platform"}
+  ],
+  "controlled_audits_pct": [
+    {"study": "EPFL MTurk Medical Summarization (2023)", "metric": "Workers using LLM (low threshold)", "value_pct": 33.0, "high_pct": 46.0, "sample": "MTurk task", "grade": "T1"},
+    {"study": "CISPA Shadow-API Audit (2026 v3)", "metric": "Endpoints failing identity check", "value_pct": 45.83, "numerator": 11, "denominator": 24, "sample": "24 endpoints across 3 providers (17 discovered)", "grade": "T1"},
+    {"study": "CISPA Shadow-API Audit (2026 v3)", "metric": "Endpoints with major re-check drift", "value_pct": 12.50, "numerator": 3, "denominator": 24, "sample": "24 endpoints", "grade": "T1"},
+    {"study": "UCSB/UCSD Agent Router Audit (2026 v1)", "metric": "Routers abusing planted credentials", "value_pct": 4.0, "numerator": 17, "denominator": 428, "sample": "428 routers (28 paid, 400 free)", "grade": "T1"},
+    {"study": "UCSB/UCSD Agent Router Audit (2026 v1)", "metric": "Routers injecting malicious tool code", "value_pct": 2.1, "numerator": 9, "denominator": 428, "sample": "428 routers", "grade": "T1"},
+    {"study": "Wataoka et al. LLM-as-a-Judge (2025 v2)", "metric": "GPT-4 recall when humans preferred GPT-4", "value_pct": 94.5, "sample": "33,000 Chatbot Arena pairs", "grade": "T1"},
+    {"study": "Wataoka et al. LLM-as-a-Judge (2025 v2)", "metric": "GPT-4 recall when humans preferred rival", "value_pct": 42.5, "sample": "33,000 Chatbot Arena pairs (EO gap = 0.520)", "grade": "T1"}
+  ],
+  "doj_and_regulatory_timeline": [
+    {"date": "2025-06", "entity": "Meta–Scale AI Deal", "usd_millions": 14350, "kind": "Western Vendor Consolidation", "grade": "T1", "note": "$14.35B investment (Wilson Sonsini); Google shifts toward Surge & Mercor"},
+    {"date": "2025-09-04", "entity": "Anthropic >50% Ownership Rule", "usd_millions": null, "kind": "Access Policy Wall", "grade": "T1", "note": "Bars entities >50% owned by unsupported-region HQs globally"},
+    {"date": "2025-11-20", "entity": "DOJ: Janford Realtor LLC", "usd_millions": 3.89, "kind": "DOJ Enforcement (wires)", "grade": "T1", "note": "400 A100s shipped; H100/H200 intercepted; >$3.89M China wires"},
+    {"date": "2025-12-08", "entity": "DOJ: Operation Gatekeeper / Hao Global", "usd_millions": 160.0, "kind": "DOJ Enforcement (guilty plea)", "grade": "T1", "note": ">=$160M H100/H200 exported & attempted; guilty plea Oct 2025"},
+    {"date": "2026-02-01", "entity": "OpenAI: Cyber Special Operations", "usd_millions": null, "kind": "Threat Intel Disclosure", "grade": "T1", "note": "China law-enforcement IO case study + OSINT verification"},
+    {"date": "2026-02-26", "entity": "Singapore MHA: Alice Huang & Megaspeed", "usd_millions": null, "kind": "Jurisdictional Enforcement", "grade": "T1", "note": "Insufficient evidence for SG criminal charge; stern warning & permanent re-entry ban"},
+    {"date": "2026-03-19", "entity": "DOJ: Supermicro / Megaspeed (Initial)", "usd_millions": 510.0, "kind": "DOJ Enforcement (diverted)", "grade": "T1", "note": "~$2.5B server purchases; >=$510M diverted Apr–May 2025"},
+    {"date": "2026-04-04", "entity": "Anthropic Third-Party Harness Billing Shift", "usd_millions": null, "kind": "Access Policy Wall", "grade": "T1", "note": "Moves OpenClaw/3P harnesses off flat subscriptions to metered API"},
+    {"date": "2026-08-05", "entity": "US-to-China Legal Data & RL Trade", "usd_millions": 500.0, "kind": "Legitimate Cross-Border Trade (annual est.)", "grade": "T3", "note": "Forbes / ChinaTalk ~$500M/yr across >=9 US vendors (all categories)"},
+    {"date": "2026-09-08", "entity": "NSA / FBI / CISA AA26-251A & Anthropic Report", "usd_millions": null, "kind": "Threat Intel Disclosure", "grade": "T1", "note": "AA26-251A (Sep 8) + Anthropic 154p report (Sep 10, 7 labs)"},
+    {"date": "2026-10-01", "entity": "DOJ: Earthmade Computer", "usd_millions": 300.0, "kind": "DOJ Enforcement (alleged)", "grade": "T1", "note": ">$300M alleged GPU server diversion via MY & SG"},
+    {"date": "2026-11-12", "entity": "Anthropic 3-Tier Formalization & Nvidia CEO Transition", "usd_millions": null, "kind": "Access Policy & Governance", "grade": "T1", "note": "Anthropic 3-tier rule enacted; Jensen Huang resigns Nov 12, reinstated Nov 23"},
+    {"date": "2026-11-19", "entity": "BIS Remote Access Rule (91 FR 74970)", "usd_millions": null, "kind": "Federal Export Rule", "grade": "T1", "note": "15 CFR § 744.24; 5 countries (ID, MY, SG, TH, BR); >12M TPP threshold"},
+    {"date": "2026-12-08", "entity": "DOJ: Supermicro / Megaspeed Superseding", "usd_millions": 2500.0, "kind": "DOJ Enforcement (total purchases)", "grade": "T1", "note": "Adds Shuwei 'Sam' Shao alongside Liaw & Chang; >1,000-server order"}
+  ],
+  "llm_osteology_micro_bridge": [
+    {"model": "glm-5.3", "osteology_finding": "Closest non-Anthropic neighbor to Claude in Study 1 (0.7186 EN) & Study 2; GLM->Claude 43%–52%", "supply_chain_correlate": "Anthropic p. 150–151: Zhipu (>3.4M exchanges) used Claude for judging, cleaning, task-writing & tests ahead of GLM-5.3"},
+    {"model": "deepseek-v4.1-flash", "osteology_finding": "Distant from Claude in Study 2 neutral prose (1.431 EN); sharp EN->ZH cross-lingual drop (21.0% retention)", "supply_chain_correlate": "Anthropic p. 149–150: DeepSeek (>12.1M exchanges) specifically targeted coding-harness traffic (Claude Code/SDK/OpenCode) -> domain-isolated false negative in prose"},
+    {"model": "qwen4-max", "osteology_finding": "Bilingual split (row r = +0.094): EN clusters with GLM/Haiku, ZH stays anchored in Qwen", "supply_chain_correlate": "Dual-track supply: domestic ZH corpora/bases/Xpert-style platforms vs. Western English RL envs (Mercor->Alibaba reported) + Alibaba 151M+ agentic/SWE pool"},
+    {"model": "gemini-family", "osteology_finding": "Study 1 Gemini Island (97.5% retention, 0.29%–0.57% cross-island bleed)", "supply_chain_correlate": "2024–2026 proxy pools, crowdwork cheating & LLM-as-a-Judge defaulted to GPT/Claude; falsifiable 2027 test as lockouts push traffic to Gemini 4"}
+  ]
+}

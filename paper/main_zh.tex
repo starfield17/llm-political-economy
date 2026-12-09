@@ -1,0 +1,1208 @@
+\documentclass[11pt,a4paper,oneside,openany]{book}
+
+\input{layout.tex}
+
+\renewcommand{\runningtitle}{多孔前沿 · Porous Frontier}
+
+\hypersetup{pdftitle={多孔前沿 · Porous Frontier}}
+
+\renewcommand{\contentsname}{目录}
+
+\renewcommand{\figurename}{图}
+
+\renewcommand{\appendixlabel}{附录}
+
+\renewcommand{\quotefont}{\CJKfamily{kai}}
+
+\begin{document}
+
+\frontmatter
+
+\cover{多孔前沿 · Porous Frontier}{2026 前沿 AI 供应链的行业 Beta、结构同构与治理悖论}{工程与数据可视化}{2026 年 12 月}{github.com/starfield17/porous-frontier}
+
+\tableofcontents
+
+% README.zh-CN.md
+\chapter*{Porous Frontier · 多孔前沿}\chaptermark{总览}\addcontentsline{toc}{chapter}{总览}\label{overview}\hypertarget{overview}{}
+\textbf{2026 前沿 AI 供应链的行业 Beta、结构同构与治理悖论}
+
+\begin{essayquote}
+\editionlink{porous_frontier_en.pdf}{overview}{English README} · \hyperref[ledger]{一手证据总账（EN）} · 姊妹实证仓库：\href{https://github.com/starfield17/llm-osteology}{\texttt{llm-\allowbreak{}osteology}}\newline 
+证据截止日期：\textbf{2026 年 12 月 8 日} · 完整双语专著 PDF：\editionlink{porous_frontier_en.pdf}{cover}{English PDF} · \hyperref[cover]{简体中文 PDF}
+
+\end{essayquote}
+\separator
+\section{30 秒 TL;DR}
+\begin{itemize}
+\item
+\textbf{行业 Beta，而非单模型捉贼}：2026 年前沿模型的趋同，是合法 \texttt{\textasciitilde{}US\$5\space\allowbreak{}亿/年} 美系专家数据与 RL 环境贸易、灰色亿级 API 代理号池（Anthropic 9 月披露七家实验室四类模式）、中美对称的众包作弊 + \texttt{LLM-\allowbreak{}as-\allowbreak{}a-\allowbreak{}Judge} 困惑度筛选均衡、以及 GPU 走私中间商网络共同织出的宏观流体。
+\item
+\textbf{威胁情报 $\neq$ 产品公关（但必须严守分类红线）}：OpenAI \emph{Cyber Special Operations}（如实披露 \texttt{<0.3\%} 自然触达率与外部 OSINT 核验）+ Anthropic SEC Form 424B4（\texttt{5\%–7\%} 违规客户营收占比）+ \texttt{AA26-\allowbreak{}251A} 证明安全团队遥测值得高权重采信；同时必须像 Google GTIG 一样，把“商业实验室追赶”与“国家执法/情报行动”严格分开。
+\item
+\textbf{算力与数据的结构同构}：DOJ 四大 GPU 走私起诉案（\texttt{\ensuremath{\geq}\$1.6\space\allowbreak{}亿}、\texttt{>\$3\space\allowbreak{}亿}、\texttt{\textasciitilde{}\$25\space\allowbreak{}亿 / \ensuremath{\geq}\$5.1\space\allowbreak{}亿}）、Supermicro 内部拉黑仍遭绕过、新加坡 MHA 对黄乐严厉警告与永久禁入、Nvidia 11 月 12–23 日 11 天治理震荡及 BIS \texttt{15\space\allowbreak{}CFR\space\allowbreak{}§\space\allowbreak{}744.24} 远程访问新规，共同说明在十亿美元级租金梯度与跨司法缝隙下，硬件与 API 中间商长着同一副骨架，且算力稀缺会倒逼需求转向外部 CoT 与 RL 环境。
+\item
+\textbf{多孔高墙的逆向筛选悖论}：以制度纠错为尺子，Anthropic 防范威权监控与执法骚扰的大方向站得住脚；但按地域、国籍与 \texttt{>50\%} 股权一刀切封禁正在产生倒挂——\textbf{资本充足的大玩家照样靠代理池、东南亚租赁与合法美系供应商绕过，最先挨打并被逼进 \texttt{45.83\%} 假模型率影子 API 的，反而是守规矩的普通开发者与独立研究者。}
+\item
+\textbf{微观对照与可证伪红线}：反向对接姊妹仓库 \href{https://github.com/starfield17/llm-osteology}{\texttt{llm-\allowbreak{}osteology}}（\texttt{glm-\allowbreak{}5.3} $\leftrightarrow$ Claude、\texttt{deepseek-\allowbreak{}v4.1-\allowbreak{}flash} 编程脚手架假阴性、\texttt{qwen4-\allowbreak{}max} 双语撕裂 \texttt{r = +0.094} + 2027 年 Gemini 孤岛检验），严格拆开已核证事实、结构推断、价值前提、9 项未观测空白与 4 条推翻条件。
+\end{itemize}
+
+\separator
+\section{为什么要写这本小书}
+买宽基指数的人，不需要去查成分股每一家下游工厂的出库单；他真正要看清的，是资金往哪儿流、产能瓶颈卡在哪儿、制度边界又把套利压进了哪条缝隙。这份仓库把视线从“单模型文风捉贼”抬高到 \textbf{2024–2026 年前沿 AI 的算力、数据、API 与制度账本}：不写情绪化的阵营宣判，也不接受“国情特殊所以免检”或“身份连坐理所当然”的懒惰叙事。每一条关键数字均标注 \texttt{[T1]} / \texttt{[T2]} / \texttt{[T3]} 证据等级，并完整保留了未观测空白与反证清单。
+
+\separator
+\section{阅读路线（五篇正文 + 证据总账）}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.14\linewidth-2\tabcolsep\relax}L{\dimexpr0.39\linewidth-2\tabcolsep\relax}L{\dimexpr0.235\linewidth-2\tabcolsep\relax}L{\dimexpr0.235\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}篇章} & \textbf{\color{navy}核心议题} & \textbf{\color{navy}中文} & \textbf{\color{navy}English} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}篇章} & \textbf{\color{navy}核心议题} & \textbf{\color{navy}中文} & \textbf{\color{navy}English} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{01} & \textbf{怎么读懂威胁情报}：OpenAI \emph{Cyber Special Operations} 取证标尺、Anthropic 154 页报告、SEC 424B4 与分类红线 & \hyperref[essay-01]{01 · 威胁情报的认识论校准} & \editionlink{porous_frontier_en.pdf}{essay-01}{01 · Calibrating Threat Intelligence} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{02} & \textbf{四条纠缠的数据管道}：\textasciitilde{}5 亿美元合法美系采购、七家实验室四类 API 运作光谱、影子 API 审计与中美对称的众包/裁判均衡 & \hyperref[essay-02]{02 · 四条纠缠的数据管道} & \editionlink{porous_frontier_en.pdf}{essay-02}{02 · Four Interlocking Data Conduits} \\
+\addlinespace[1pt]
+\textbf{03} & \textbf{算力走私与数据套利的结构同构}：DOJ 四大起诉案、BIS \texttt{15\space\allowbreak{}CFR\space\allowbreak{}§\space\allowbreak{}744.24} 远程访问新规与稀缺传导机制 & \hyperref[essay-03]{03 · 算力与数据的结构同构} & \editionlink{porous_frontier_en.pdf}{essay-03}{03 · Compute–Data Structural Isomorphism} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{04} & \textbf{多孔高墙的悖论}：为什么 Anthropic 对威权风险的大方向有理，但按地域/股权一刀切的手段正在制造逆向筛选 & \hyperref[essay-04]{04 · 制度风险与多孔高墙的悖论} & \editionlink{porous_frontier_en.pdf}{essay-04}{04 · Institutional Risk \& The Porous-Wall Paradox} \\
+\addlinespace[1pt]
+\textbf{05} & \textbf{落在微观指纹上的残影与反证账册}：反向对照 \href{https://github.com/starfield17/llm-osteology}{\texttt{llm-\allowbreak{}osteology}} 的实测现象、三类污染分类法、未观测空白与推翻条件 & \hyperref[essay-05]{05 · 微观残影、空白账册与反证条件} & \editionlink{porous_frontier_en.pdf}{essay-05}{05 · Micro-Level Shadows, Blanks \& Falsification} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{账册} & \textbf{58 条一手/二手核验来源总表}（\texttt{[A1]}–\texttt{[W12]} + \texttt{[G1]}） & — & \hyperref[ledger]{Master Evidence Ledger} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\separator
+\section{核心定量坐标速览}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.5\linewidth-2\tabcolsep\relax}L{\dimexpr0.085\linewidth-2\tabcolsep\relax}L{\dimexpr0.145\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}维度} & \textbf{\color{navy}已核实核心数字} & \textbf{\color{navy}证据等级} & \textbf{\color{navy}对应篇章} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}维度} & \textbf{\color{navy}已核实核心数字} & \textbf{\color{navy}证据等级} & \textbf{\color{navy}对应篇章} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{Anthropic 9 月报告（154 页）} & 7 家中国实验室工业级抽取：阿里 \texttt{>1.51\space\allowbreak{}亿}、月之暗面 \texttt{>2,300\space\allowbreak{}万}、DeepSeek \texttt{>1,210\space\allowbreak{}万}、智谱 \texttt{>340\space\allowbreak{}万}、小米 \texttt{>40\space\allowbreak{}万}（另两家未量化；共享号池存在重叠） & \texttt{[T1]} & 第 01、02 篇 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{SEC Form 424B4 招股书（第 151 页）} & 截至 2026 年 9 月 30 日九个月总营收中，约 \textbf{5\%–7\%} 来自事后查明违反使用政策或商业条款的客户 & \texttt{[T1]} & 第 01、04 篇 \\
+\addlinespace[1pt]
+\textbf{OpenAI \emph{Cyber Special Operations}} & 省内宣称 \texttt{300} 名操作员、\texttt{>100} 种战术、\texttt{>300} 个海外平台；欧美 \texttt{>50,000} 条帖文中仅 \texttt{<150} 条（\texttt{<0.3\%}）超 300 次互动；本地用 \texttt{DeepSeek-\allowbreak{}R1}/\texttt{Qwen2.5}，润色仍回流 ChatGPT & \texttt{[T1]} & 第 01、04 篇 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{合法美系对华训练数据贸易} & 至少 \texttt{9} 家美国数据商对华年售约 \textbf{US\$5 亿}（含专家推理、代码、评测与 RL 环境全品类，RL 单项占比未披露） & \texttt{[T2]/\allowbreak{}[T3]} & 第 02、04 篇 \\
+\addlinespace[1pt]
+\textbf{影子 API 与中转路由受控审计} & CISPA：\texttt{11/\allowbreak{}24}（\textbf{45.83\%}）端点未通过模型指纹校验；UCSB/UCSD：\texttt{428} 个路由中 \textbf{4.0\%} 盗用凭证、\textbf{2.1\%} 注入恶意代码 & \texttt{[T1]} & 第 02、04 篇 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{LLM-as-a-Judge 困惑度自偏好} & Wataoka 等（33,000 条 Arena 对话）：GPT-4 裁判等机会偏差 \textbf{0.520}（人类偏好 GPT-4 时召回 \texttt{94.5\%}，偏好对手时仅 \texttt{42.5\%}） & \texttt{[T1]} & 第 02 篇 \\
+\addlinespace[1pt]
+\textbf{国内上市数据商财报剪刀差} & 海天瑞声 FY25 营收 \texttt{+59\%} 至 \texttt{3.77\space\allowbreak{}亿}、毛利率骤降 \texttt{18.38\space\allowbreak{}pp} 至 \texttt{48.08\%}、经营现金流仅 \texttt{177\space\allowbreak{}万}；数据堂重述净利 \texttt{5,735\space\allowbreak{}万}、26H1 毛利率 \texttt{54.12\%}、现金流 \texttt{5,614\space\allowbreak{}万} & \texttt{[T1]} & 第 02 篇 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{DOJ 算力执法、Megaspeed 震荡与 BIS 新规} & 四案：\texttt{400} A100（Janford）、\texttt{\ensuremath{\geq}\$1.6\space\allowbreak{}亿}（Gatekeeper 认罪）、\texttt{>\$3\space\allowbreak{}亿}（Earthmade）、\texttt{\textasciitilde{}\$25\space\allowbreak{}亿/\$5.1\space\allowbreak{}亿}（Supermicro/Megaspeed 12 月替代起诉）；新加坡 MHA 对黄乐严厉警告并永久禁入（2026/02/26）；Nvidia CEO 11/12 卸任与 11/23 复职；BIS \texttt{91\space\allowbreak{}FR\space\allowbreak{}74970}（五国 + \texttt{12M\space\allowbreak{}TPP}） & \texttt{[T1]} & 第 03、04 篇 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\separator
+\section{证据分级约定}
+\begin{itemize}
+\item
+\textbf{\texttt{[T1]} 一手材料与受控研究}：SEC / 上交所 / 新三板法定披露、美国联邦公报规则、司法部（DOJ）起诉与认罪记录、政府安全公告、平台一手威胁情报、官方招聘挂牌价及受控学术审计。\texttt{[T1]} 标示的是来源类型而非免检真理：起诉书在判决前属指控，厂商报告基于第一方遥测，受控研究受其样本框架约束。
+\item
+\textbf{\texttt{[T2]} 调查与财经报道}：基于原始文件、公司记录或多方交叉访谈的严肃报道（\emph{Reuters}、\emph{FT}、\emph{Bloomberg}、\emph{Forbes}、\emph{ChinaTalk}、\emph{The Information}、\emph{Business Insider}、\emph{36Kr} 等）。
+\item
+\textbf{\texttt{[T3]} 行业估算与个案线索}：市场参与者口径、未经成交账本核实的报价指南与单一转包个案，只用来框定经济量级，绝不当作全行业均值。
+\end{itemize}
+\section{复现图表与双语 PDF}
+\begin{sourcecode}
+# 使用冻结的一手核验数据重绘全部 5 张图版
+python scripts/plot_figures.py
+
+# 使用 XeLaTeX + biber 一键编译中英文两本专著 PDF
+make -C paper all
+\end{sourcecode}
+
+\mainmatter
+
+% docs/zh/01_threat_intel_calibration.md
+\chapter[怎么读懂威胁情报：校准标尺，而非轻信或犬儒]{01 · 怎么读懂威胁情报：\texorpdfstring{\newline}{}校准标尺，而非轻信或犬儒}\chaptermark{威胁情报的认识论校准}\label{essay-01}\hypertarget{essay-01}{}
+\editionfigure{fig1_threat_intel_landscape}{威胁情报全景与取证校准}
+
+\separator
+\section{一、为什么先讲认识论，再讲供应链}
+只要谈到“中国模型有没有大规模蒸馏美国模型”，讨论区立刻会劈成两个彼此听不进人话的阵营。一边看见 OpenAI 或 Anthropic 发篇公告，就当成铁板钉钉的刑事判决；另一边则把所有安全报告一竿子打成“硅谷为了拉华盛顿投资和卡脖子写的公关通稿”。
+
+这两种反应看着针锋相对，骨子里犯的是同一个懒病：\textbf{把“商业公司的市场宣发”和“专业安全团队的威胁情报（Threat Intelligence）”混成了同一种文本。}
+
+产品发布会的跑分图、高管在播客里的宏大表态、面向华盛顿游说的政策声明，确实天然带着强烈的商业与地缘动机；但大型前沿实验室内部的威胁情报团队，干的是完全另一套活——他们要抓真实在线的欺诈号池、追踪跨平台基础设施、给法务和风控写能扛住外部审计与证券披露责任的归因备忘录。
+
+判断一份威胁情报值不值得采信，不能靠猜作者的立场，而要看它有没有\textbf{自我约束的取证纪律}，以及它有没有被\textbf{利益不完全重合的外部来源}交叉锁死。
+
+\separator
+\section{二、基准案例：为什么 OpenAI 的 \emph{Cyber Special Operations} 值得拿来当校准尺}
+2026 年 2 月 1 日，OpenAI 发布了一份名为 \hyperref[ledger-sources]{\emph{"Cyber Special Operations": China-linked influence planning}} 的威胁情报案例 \texttt{[T1]}。严格说，这起案件\textbf{不是}商业模型蒸馏案——它讲的是中国执法关联人员运作隐蔽影响力与跨境骚扰行动（内部称为“网络特战”）的过程。
+
+但它对我们这份研究极度关键，因为它像一块透明的光学棱镜，同时照出了两件容易被忽略的事实：
+
+\subsection{1. 它展示了前沿实验室安全团队的取证底线长什么样}
+在这起案例里，OpenAI 封禁了一个与中国执法人员关联的 ChatGPT 账号。该用户把大量定期工作汇报上传给 ChatGPT 润色编辑，并在 2025 年 10 月中旬试图让模型协助起草一份包含六项要素的抹黑行动方案，目标直指刚刚公开批评内蒙古人权状况的日本政治人物高市早苗（Sanae Takaichi，后就任日本首位女首相）。
+
+注意 OpenAI 报告里最见功力的写法——它没有把用户吹牛的话直接当成事实宣判，而是严格切出了四层证据边界：
+
+\begin{itemize}
+\item
+\textbf{账号内一手日志与拒答记录}：ChatGPT 拒绝了针对高市早苗的行动策划请求，用户随即暂停输入；但到 10 月底，同一账号又回来让模型润色一份行动执行情况汇报——原本的六项要素落地了五项（去掉了内蒙古议题），显然在没有 ChatGPT 协助的情况下照常推进了。
+\item
+\textbf{外部开源情报（OSINT）逐条硬核验}：报告中提到的极罕见标签 \texttt{\#右翼共生者}（11 月又演变为更符合日语习惯的 \texttt{\#右翼の共生者}），被 OpenAI 团队在 X、Pixiv、Blogspot 与 YouTube 上逐一打捞出来；账户注册时间集中在 2025 年 10 月下旬，甚至同一个 YouTube 频道先后用英文标题与新旧两个标签上传了同一段视频。汇报中提及用于对 20 余名异议人士施加心理压力的“精日展览馆”网站 \texttt{revealscum.com}，精确命中了 OpenAI 早在 2024 年 5 月与 Meta 早在 2023 年 8 月归因给中国执法关联网络“Spamouflage”的旧资产。更硬的一根线是：\textbf{同一个 X 账号}既在 2025 年 11 月 19 日发了 5 条带反高市标签的推文，又在 2025 年 1 月 13–17 日连续 9 次回复骚扰“李老师不是你老师”（\texttt{@whyyoutouzhele}）和人权组织 Safeguard Defenders。此外，针对异议人士界立建的假讣告骚扰（2023 年 8 月）、针对惠波（\texttt{@huikezhen}）的账号受限与大批高仿号淹没搜索结果（截至 2025 年 11 月 29 日可查）、以及 2024 年 12 月 5 日同日注册的 5 个 Bluesky 高仿号，全部留下了可独立复核的公开足迹。
+\item
+\textbf{坦诚标出“查不到、不能证实”的部分}：汇报宣称该省有约 \texttt{300} 名专职操作员、超过 \texttt{100} 种线上线下战术、覆盖 \texttt{300} 多个海外平台与国内微博微信，并称省内团队在本地试验了 \texttt{DeepSeek-\allowbreak{}R1}、\texttt{Qwen2.5} 和 \texttt{YOLOv8}。对于本地模型使用和线下手段（如国内抓捕审讯、向雇主/房东施压、在异议人士家属住处附近张贴敌意海报再拍照上网、冒充美国移民官员警告海外批评者、伪造美国县法院文件试图触发社媒删号），OpenAI 一字一句写明：\textbf{“我们无法证实或证伪该用户的全部宣称”}（\emph{“We cannot prove or disprove all the user's claims”}）。
+\item
+\textbf{毫不避讳地汇报对手极低的真实传播效果}：如果这是一篇为了渲染“中国威胁论”写的宣传稿，最容易删掉的就是这一段——OpenAI 却如实披露，那几段反高市 YouTube 视频最高播放量只有 \textbf{4 次}，Pixiv 单张梗图最高浏览 \textbf{108 次}，大多数推文互动归零，且据用户自述头几天就有近 \texttt{200} 个账号被平台封掉；更惊人的是，用户自己在一份工作总结里记录，其部门在 \texttt{200} 多个西方平台发了 \textbf{超过 50,000 条帖文}，其中转发或评论超过 \texttt{300} 次的\textbf{不到 150 条}（换算下来，跨过基本互动门槛的比例低于 \textbf{0.3\%}）。
+\end{itemize}
+\begin{essayquote}
+\textbf{这就是“公关通稿”和“威胁情报”的分水岭。} 公关会把对手画成无所不能的幽灵；严肃的安全团队则一边把已经核实的庞大组织投入、线下联动和跨境骚扰记录在案，一边把未经证实的自述单列出来，顺手连对方 \texttt{<0.3\%} 的惨淡转化率也照实贴给你看。
+
+\end{essayquote}
+\subsection{2. 它意外揭示了贯穿整本报告的“混合工作流不对称”}
+\emph{Cyber Special Operations} 还有一层极容易被读漏的结构信息：这个行动单元手里\textbf{明明已经部署了本地开源模型}（自述为 \texttt{DeepSeek-\allowbreak{}R1}、\texttt{Qwen2.5}、\texttt{YOLOv8}），而且在 ChatGPT 拒答之后完全有能力用本地工具把反高市梗图和多语种帖文推上外网——可他们为什么依然冒着暴露整个内部行动复盘的风险，一次次翻墙回来用 ChatGPT 润色周报、推演方案？
+
+答案极其朴素：\textbf{本地模型负责低成本跑量，美系前沿模型负责拉高语言、统筹与复杂文本处理的天花板。} 只要这条能力梯度还在，哪怕把正门锁死，需求也会顺着各种灰暗缝隙回流到美系前沿 API 里。这套“本地跑量 + 美系打顶”的力学，在商业大模型蒸馏和跨境代理生态里会以百倍的体量再次上演。
+
+\separator
+\section{三、把四家互不隶属的信源拼在一起，才看清真正的证据网}
+有了这套校准标尺，再回看 2026 年集中爆发的蒸馏与中转披露，就完全不需要靠“信不信某一家公司”来拍脑袋了。四组来源主体不同、法务约束不同，却在核心事实上彼此咬合：
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.31\linewidth-2\tabcolsep\relax}L{\dimexpr0.39\linewidth-2\tabcolsep\relax}L{\dimexpr0.3\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}披露主体与时间} & \textbf{\color{navy}核实范围与关键克制点} & \textbf{\color{navy}证据等级} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}披露主体与时间} & \textbf{\color{navy}核实范围与关键克制点} & \textbf{\color{navy}证据等级} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{Google GTIG}（2026 年 2 月） & 记录了以商业能力追赶为目的、针对 Gemini 的大规模对抗蒸馏（其中单起超过 \texttt{100,000} 条提示词），并在分析框架上\textbf{明确将其与国家关联的网络攻击行动拆开}。 & \texttt{[T1]} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{Anthropic 2 月 \& 9 月报告}（2026 年 2 月 23 日；9 月 10 日，印刷版 154 页） & 2 月披露 3 起早期行动（\texttt{>1,600\space\allowbreak{}万}次交互、约 \texttt{24,000} 个欺诈账号，含单一 \texttt{>20,000} 账号的“九头蛇号池”）；9 月专章（pp. 143–154）高置信度归因 \textbf{7 家中国实验室}（阿里 \texttt{>1.51\space\allowbreak{}亿}、月之暗面 \texttt{>2,300\space\allowbreak{}万}、DeepSeek \texttt{>1,210\space\allowbreak{}万}、智谱 \texttt{>340\space\allowbreak{}万}、小米 \texttt{>40\space\allowbreak{}万}，另两家商汤与 MiniMax 未量化）。克制点：明确说明专章未观测到针对 Mythos 5 / Mythos Preview 的攻击，且第 148 页公开承认阿里第二号池同时混跑着 DeepSeek 与小米流量。 & \texttt{[T1]} \\
+\addlinespace[1pt]
+\textbf{NSA / FBI / CISA \texttt{AA26-\allowbreak{}251A}}（2026 年 9 月 8 日） & 三大美国政府安全机构联合通告，独立定性中国 AI 企业跨厂商、跨云基础设施通过“中转站（transfer stations）”与共享号池开展工业级蒸馏（提供跨平台旁证，但未逐家背书 Anthropic 的细分计数）。 & \texttt{[T1]} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{OpenAI 反蒸馏披露}（2026 年 9 月、11 月 20 日） & 披露 7 月 1 日起、7 月 24–25 日达峰（\texttt{>4,000} 用户发出 \texttt{16,000} 条推理抽取请求）并于 7 月 28 日打断的 \texttt{>15,000} 用户集群；将核心子集关联至 Moonshot 相关个人，同时\textbf{明确声明未确立对整个集群的共同控制权}；11 月另披露每周处置数千至数万个涉蒸馏账号。 & \texttt{[T1]} \\
+\addlinespace[1pt]
+\textbf{Anthropic SEC Form 424B4 招股书}（第 151 页）\& \emph{\textbf{FT}}（10 月 15 日） & 这道约束最硬——招股书受美国联邦证券法反欺诈条款直接制约，绝非公关稿。\emph{FT} 报道其路演向投资人提及 \texttt{5\%–7\%} 蒸馏收入；而最终提交的 424B4 法定表述更审慎：截至 2026 年 9 月 30 日的九个月总营收中，约 \textbf{5\%–7\%} 来自事后被查明违反使用政策\textbf{或商业条款}的客户（涵盖蒸馏与其他违规，未拆出纯中国或纯蒸馏净额）。 & \texttt{[T1]/\allowbreak{}[T2]} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+把这五栏放在一起看，结论非常清晰：你当然可以、也应该对单家厂商在路演中放大的情绪口径打折（比如严守 SEC 424B4 的原文边界，而不是直接把 \texttt{5\%–7\%} 全部等同于“中国蒸馏净收入”）；但要否认“2026 年存在横跨多厂商、亿级交互量级的工业级跨境抽取与代理号池”，在面对证券法定披露、多国安全公告、四家厂商独立遥测以及下文要讲的学术界影子 API 审计时，已经完全站不住脚。
+
+\separator
+\section{四、一条必须守住的分类红线}
+在进入第二章的商业供应链账本之前，必须先把一条分析红线钉死：\textbf{商业实验室的能力追赶与违规蒸馏，和国家执法/情报系统的隐蔽影响力与跨境骚扰行动（如 \emph{Cyber Special Operations}），在动机、主体、法律性质和治理对策上都不是同一回事。}
+
+Google GTIG 在 2026 年 2 月的报告里专门把“商业对抗蒸馏”和“国家背景网络行动”拆栏处理，恰恰是最专业的做法。反过来，一旦有人为了制造情绪冲击，把商业公司抢跑技术、普通开发者买中转 API 写代码，和公安系统搞跨境“网络特战”全揉成一个铁板一块的“中国威胁”，分析就会瞬间失真——而我们将在第四章看到，\textbf{当治理政策自己也模糊掉这条红线时，最先付出代价的往往不是真正该被约束的机器，而是被一锅端掉的普通人。}
+
+
+% docs/zh/02_four_data_conduits.md
+\chapter[四条纠缠的数据管道：商业规律如何穿越国界]{02 · 四条纠缠的数据管道：商业规律如何穿越国界}\chaptermark{四条纠缠的数据管道}\label{essay-02}\hypertarget{essay-02}{}
+\editionfigure{fig2_data_supply_economics}{数据供应链财务剪刀差、专家时薪与受控审计}
+
+\separator
+\section{一、为什么“有没有偷蒸馏”是个问错了维度的问题}
+如果把 2026 年全球前沿大模型的后训练语料想象成一座巨大的蓄水池，最天真的误解是以为池子之间隔着一堵密不透风的国界墙——墙外是美国实验室的纯天然泉水，墙内只能靠半夜偷偷翻墙接管子。
+
+翻开 2025–2026 年公开的财报、采购调查、平台遥测和学术审计就会发现，现实根本不是“偷与不偷”的二元开关，而是\textbf{四条彼此缠绕、从完全合法到彻头彻尾灰黑产的商业管道}，同时在把全球前沿模型的概率分布往同一个方向推。
+
+\separator
+\section{二、管道一：完全合法的跨洋“搭便车”（约 5 亿美元/年的美系数据与 RL 环境贸易）}
+在所有关于模型趋同的讨论里，这一条最容易被忽略，因为它是\textbf{完全签了商业合同、走了正规发票的阳光贸易}。
+
+后训练进入 2025–2026 年后，最稀缺的早已不是几块钱一条的普通问答，而是两样东西：\textbf{高阶领域专家（软件工程、医学、金融、科研博士）的深度推理标注}，以及\textbf{可运行、可自动验证的强化学习仿真环境（RL Environments）}。在美系前沿实验室这一侧，供给本身就高度寡头化：2025 年 6 月 Meta 斥资 \textbf{143.5 亿美元}入股 Scale AI（Wilson Sonsini 交易公告核实，估值超 290 亿美元）\texttt{[T1]}，据 \emph{Reuters} 报道，Google 等竞争对手随即加速将预算从 Scale 转移至 \textbf{Surge AI} 与 \textbf{Mercor} \texttt{[T2]}，而 \emph{The Information} 亦记录到多家美国头部实验室长期重叠使用同一批核心供应商 \texttt{[T2]}。
+
+就在这同一个寡头池子里，另一笔巨大的跨境生意一直在运转。据 \emph{Forbes}（2026 年 8 月 5 日）调查与 \emph{ChinaTalk}（2026 年 11 月 11 日，\emph{Piggybacking to the Frontier}）汇总的行业估算，至少 \textbf{9 家美国本土数据供应商}（包括 Mercor、Surge AI、Turing、AfterQuery、Invisible 等，各家核实程度不同）每年向中国 AI 实验室（阿里、腾讯、字节、月之暗面、智谱等）出售总额约 \textbf{5 亿美元}的训练数据 \texttt{[T2]/\allowbreak{}[T3]}。
+
+这里必须守住口径边界：\textbf{5 亿美元涵盖专家推理、编程、评测与 RL 环境全品类，RL 环境单项占比并未披露}；\emph{ChinaTalk} 报道了 Mercor 向阿里出售软件工程 RL 环境的证据，汇总了关于 Surge AI 对华业务的报道，同时也明确标注未能独立核实 AfterQuery 的对华销售传闻 \texttt{[T2]}。
+
+但哪怕只看这个已被多方交叉印证的机制本身，它的结构后果已经足够震撼：\textbf{当大洋两岸的实验室合法向同一批寡头供应商采购同样的专家任务、同一套评分细则（rubrics）和同样经过验证的 RL 仿真环境时，它们优化的就是同一组上游目标函数。} 哪怕没有一条违规爬取的 API 日志，模型在英文编程、高阶推理与工具调用上的行为骨架也会自然收敛。
+
+\separator
+\section{三、管道二：工业级 API 中转与“四类运作光谱”}
+阳光采购之外，另一条大动脉是通过灰色代理池与跨境中转直接抽取美系前沿模型的输出与推理链。Anthropic 2026 年 9 月 10 日发布的 154 页报告（pp. 143–154）\texttt{[T1]} 之所以极有产业穿透力，是因为它第一次把“蒸馏”拆成了\textbf{四种截然不同的工程运作模式}（外加阿里通过大型双号池发起的直接抽取）：
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.19\linewidth-2\tabcolsep\relax}L{\dimexpr0.22\linewidth-2\tabcolsep\relax}L{\dimexpr0.2\linewidth-2\tabcolsep\relax}L{\dimexpr0.39\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}运作模式} & \textbf{\color{navy}代表案例（Anthropic 9 月报告）} & \textbf{\color{navy}观测规模与时间窗} & \textbf{\color{navy}工程做法与印刷页码} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}运作模式} & \textbf{\color{navy}代表案例（Anthropic 9 月报告）} & \textbf{\color{navy}观测规模与时间窗} & \textbf{\color{navy}工程做法与印刷页码} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{超大规模固定提示与 RL 研发抽取} & 阿里巴巴（\texttt{GTG\space\allowbreak{}16005}） & \textbf{>1.51 亿次交互}（5–7 月）；峰值近 \texttt{300\space\allowbreak{}万次/\allowbreak{}天}；一号池近 \texttt{5,000} 账号、峰值 \texttt{>3,500} 账号 & 针对 Opus 4.6/4.7 提取推理链，用于 \texttt{Qwen\space\allowbreak{}3.5/\allowbreak{}3.6/\allowbreak{}3.7} 的 Agent、SWE、内核开发与长程任务 SFT，并辅助搭建内部 RL 环境与架构研发（pp. 147–148）。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{实时客户请求中继} & 月之暗面（\texttt{GTG-\allowbreak{}16002}）、DeepSeek（\texttt{GTG-\allowbreak{}16001}） & 月之暗面 \textbf{>2,300 万次}（5–7 月，\texttt{5,380} 账号，10 天中继近 \texttt{30\space\allowbreak{}万}条客户请求）；DeepSeek \textbf{>1,210 万次}（7 月 14 天内） & 月之暗面在 Kimi 界面直接返回 Claude 输出并留存训练、重放 \texttt{thinking\space\allowbreak{}signature} 还原未摘要 CoT；DeepSeek 专门标记并静默中继来自 \texttt{Claude\space\allowbreak{}Code}、\texttt{Claude\space\allowbreak{}Agent\space\allowbreak{}SDK}、\texttt{OpenCode} 等\textbf{编程脚手架}的用户流量（pp. 148–150）。 \\
+\addlinespace[1pt]
+\textbf{离线日志重放与流水线打分清洗} & 智谱（\texttt{GTG-\allowbreak{}16006}）、小米（\texttt{GTG-\allowbreak{}16008}） & 智谱 \textbf{>340 万次}（6–7 月 17 天；另载 6 月 10 天 \texttt{>300\space\allowbreak{}万}次清洗，其中 \texttt{770,609} 次过 CoT 清洗器）；小米 \textbf{>40 万次}（3–4 月 20 天，\texttt{>1,500} 账号） & 智谱在 \texttt{GLM-\allowbreak{}5.3} 发布前用 Claude 清洗归一化轨迹、评判打分、出题写解与实现测试；小米将留存的 MiMo 编程/聊天会话离线重放给 Claude 合成 SFT/RL 配对与重建开发环境，未直接把 Claude 响应返给小米用户（pp. 150–152）。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{关联壳公司代理站} & MiniMax（\texttt{GTG\space\allowbreak{}16003}） & 9 月报告未量化（2 月曾披露 \texttt{>1,300\space\allowbreak{}万}次） & 运营未披露归属的壳公司代理，\textbf{只上架 Anthropic 与 OpenAI 模型}（连自家模型都不上），专门收割真实开发者与美系模型的有机交互（pp. 152–153）。 \\
+\addlinespace[1pt]
+\textbf{第三方掮客成品采购} & 商汤（\texttt{GTG\space\allowbreak{}16012}） & 9 月报告未量化 & 直接向第三方中转/数据掮客购买事先收割好的用户–Claude 对话，并用 Claude 编写监控蒸馏脚本（pp. 152–153）。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+这里有两个极易被二手报道弄糊涂的\textbf{口径纪律}：
+
+\begin{enumerate}
+\item
+媒体常把五家已公开下限直接加总写成“超过 1.9 亿次交互”（精确算术和为 \texttt{>1.899\space\allowbreak{}亿}），但这漏掉了两家未量化主体，同时也无法排除共享号池的跨案重叠，不宜当成审计口径的净总和。
+\item
+\textbf{账号所在地区只是代理节点地区，而且商业号池在边缘彻底混流。} Anthropic 第 148 页明确证实，阿里第二号池里的部分账号\textbf{同时承载了 DeepSeek 与小米的流量}。上游池子是怎么撑起来的？综合 \emph{36Kr}、\texttt{The\space\allowbreak{}Paper} 报道与官方条款，供给来自四个套利缝隙：AWS Activate（最高 \texttt{20\space\allowbreak{}万美元} 初创额度可用于 Bedrock 第三方模型）\texttt{[T1]} 的壳公司转卖、包月订阅号（原价 20\%–50\% 的倒卖报价）\texttt{[T2]/\allowbreak{}[T3]}、IDE/编程工具捆绑额度转售，以及盗用凭证与留存日志二次变现。2026 年 4 月 4 日 Anthropic 正式将 \texttt{OpenClaw} 等第三方脚手架踢出包月额度、改按 API 单独计费 \texttt{[T1]}，正是对这类套利池的围堵。
+\end{enumerate}
+更狠的侧面印证来自学术界两项受控审计 \texttt{[T1]}：
+
+\begin{itemize}
+\item
+\textbf{CISPA（\emph{Real Money, Fake Models}, \texttt{arXiv:2603.01919\space\allowbreak{}v3}）}：从 187 篇论文里摸出 \textbf{17 家}商业影子 API 供应商，对其中的 \textbf{3 家代表商、24 个端点}做主动模型指纹核验，结果 \textbf{\texttt{11/\allowbreak{}24}（45.83\%）} 未通过身份核验（挂羊头卖狗肉，静默替换底层模型），\textbf{\texttt{3/\allowbreak{}24}（12.50\%）} 在二次复检时发生明显分布漂移。
+\item
+\textbf{UCSB / UCSD / Fuzzland（\emph{Your Agent Is Mine}, \texttt{arXiv:2604.08407\space\allowbreak{}v1}）}：审计 \textbf{428 个}商业与免费代理路由（28 个付费、400 个免费便利样本），发现 \textbf{\texttt{9/\allowbreak{}428}（2.1\%）} 会向 Agent 工具调用注入恶意代码，\textbf{\texttt{17/\allowbreak{}428}（4.0\%）} 直接盗用了研究人员埋下的诱饵凭证；另一次诱饵实验录得 \texttt{440} 个 Codex 会话、\texttt{20\space\allowbreak{}亿}计费 token 与 \texttt{99} 个暴露凭证。
+\end{itemize}
+商业中转生态不只是“便宜卖 API”——它一边把美系模型的输出分布廉价灌进下游，一边在底层掺假、留日志、混跑多家租户流量，彻底搅浑了请求归属。
+
+\separator
+\section{四、管道三：国内数据产业链的剧烈分化——低端内卷与高端直招并存}
+把视角切回中国大陆本土，数据标注行业早就不是五年前“拉一群学生框猫狗”的劳动密集型作坊了。公开财报和行业披露清晰画出了一个\textbf{四层撕裂结构}：
+
+\begin{enumerate}
+\item
+\textbf{大厂自建高阶专家平台}：字节 \texttt{Xpert}、阿里 \texttt{晓天睿士}、腾讯 \texttt{AI\space\allowbreak{}Expert} 直接下场招募理工、金融与医学专家，用自研评分细则生产核心数据 \texttt{[T2]}；阿里公开挂牌时薪跨越 \textbf{50–1,000 元/小时} \texttt{[T2]}，而博士参与者自述实得约 \textbf{100–300 元/小时} \texttt{[T3]}。
+\item
+\textbf{RL 环境创业公司}：\emph{36Kr} 报道本土供应商开始出售可运行、可自动验证的 RL 环境，获鼎晖（CDH）投资的 Humanlaya（原壤智能）主打专家招募、环境工程与基准评测 \texttt{[T1]/\allowbreak{}[T2]}。
+\item
+\textbf{国家级地方基地}：国家数据局 2025 年 3 月口径追踪了成都、沈阳、合肥、长沙、海口、保定、大同 \textbf{7 个国家级标注基地}，累计标注量 \texttt{17,282\space\allowbreak{}TB}、行业数据集 \texttt{335} 个、支持国产模型 \texttt{121} 个、集聚企业 \texttt{223} 家、从业者 \texttt{58,000} 人、相关产值超 \texttt{83\space\allowbreak{}亿元} \texttt{[T1]}。
+\item
+\textbf{上市数据商的财报剪刀差（\texttt{[T1]} 合并口径）}：把两家主营 AI 训练数据的公众公司并排一放，商业模式的分化刺眼极了：
+\end{enumerate}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.15\linewidth-2\tabcolsep\relax}R{\dimexpr0.18\linewidth-2\tabcolsep\relax}R{\dimexpr0.16\linewidth-2\tabcolsep\relax}R{\dimexpr0.16\linewidth-2\tabcolsep\relax}R{\dimexpr0.16\linewidth-2\tabcolsep\relax}L{\dimexpr0.19\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}发行人与报告期} & \textbf{\color{navy}营业收入（元）} & \textbf{\color{navy}归母净利润（元）} & \textbf{\color{navy}毛利率} & \textbf{\color{navy}经营现金流净额（元）} & \textbf{\color{navy}核心结构信号} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}发行人与报告期} & \textbf{\color{navy}营业收入（元）} & \textbf{\color{navy}归母净利润（元）} & \textbf{\color{navy}毛利率} & \textbf{\color{navy}经营现金流净额（元）} & \textbf{\color{navy}核心结构信号} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{海天瑞声 FY2025}（\texttt{688787.SH}） & \texttt{376,972,016.48} & \texttt{14,118,462.80} & \texttt{48.08\%} & \texttt{1,772,560.02} & 营收大增 \texttt{+59.00\%}，但低毛利定制服务扩张把毛利率拉垮 \textbf{18.38 个百分点}，全年经营现金流仅剩 \texttt{177\space\allowbreak{}万}；26H1 营收再增 \texttt{22.45\%}，现金流仅 \texttt{71\space\allowbreak{}万}且主要靠政府补助托底。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{数据堂 FY2025（重述）}（\texttt{831428.NQ}） & \texttt{362,345,837.02} & \texttt{57,349,761.13} & \texttt{49.94\%} & \texttt{36,124,976.44} & 持有标准化版权数据集库（资产复用率高），26H1 营收大增 \texttt{+44.33\%}，毛利率抬升至 \textbf{54.12\%}，经营现金流净额高达 \textbf{5,614 万}。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+而在这之下，是极端残酷的低端转包与计件通缩：\emph{36Kr} 报道基础图像标注随预标注自动化从 \texttt{0.50\space\allowbreak{}元} 跌至 \texttt{0.04\space\allowbreak{}元} \texttt{[T2]}；一则流传的个案显示，一条 \texttt{50\space\allowbreak{}元} 的总包订单经四层转手落到大学生手里只剩 \texttt{1.50–3.00\space\allowbreak{}元}（\texttt{3\%–6\%}）\texttt{[T3]}。当低端人工单价被压穿地板，工人用前沿聊天机器人代写交差，就不再是道德偶发事件，而是必然的微观经济学均衡。
+
+\separator
+\section{五、管道四：中美高度对称的众包作弊与 \texttt{LLM-\allowbreak{}as-\allowbreak{}a-\allowbreak{}Judge} 困惑度筛选}
+如果以为“标注员偷用大模型交差”是中国外包链的特产，那就大错特错了。把西方的公开受控研究和调查报道摆在旁边，你会看到一幅几乎\textbf{镜像对称}的图景：
+
+\begin{itemize}
+\item
+\textbf{欧美众包作弊基线（\texttt{[T1]}）}：EPFL 的 Veselovsky、Ribeiro 和 West（\texttt{arXiv:2306.07899}）在 MTurk 医学摘要任务上受控测得，\textbf{33\%–46\%} 的众包工人偷偷使用了 LLM（随分类阈值变化）。
+\item
+\textbf{西方顶级专家平台的代写与账号黑市（\texttt{[T2]}）}：尽管 Mercor（2026 年 12 月 7 日挂牌快照）给出总体 \textbf{US\$68–100/小时}、软件工程 \textbf{US\$70–120/小时}、医学 \textbf{US\$150–172.50/小时}、顶薪 \textbf{US\$350/小时} 的高薪（对比 Outlier 普通编程最高 \texttt{US\$30/\allowbreak{}小时}、印度核心编程均价 \texttt{US\$13.75/\allowbreak{}小时}）\texttt{[T1]}，但 \emph{404 Media} 报道了 OpenAI 项目承包者因用 AI 写数据遭解雇，\emph{New Scientist} 访谈了公开承认用聊天机器人交差的训练工人，\emph{Inc.} 披露了 Scale/Remotasks 针对“GPT 生成思考过程”的内部反作弊档案，\emph{Business Insider} 更查出 \textbf{至少 100 个 Facebook 群组}专门倒卖 Outlier、Surge、Mercor 和 Prolific 的实名认证账号——这与跨境 API 号池黑市如出一辙。
+\end{itemize}
+而真正把零散的个人作弊放大成\textbf{全行业统计趋同}的，是自动化质检环节的 \textbf{\texttt{LLM-\allowbreak{}as-\allowbreak{}a-\allowbreak{}Judge} 困惑度筛选偏置} \texttt{[T1]}：
+
+\begin{itemize}
+\item
+Panickssery、Bowman 与 Feng（\texttt{arXiv:2404.13076}）在新闻摘要任务上测得 GPT-4 零样本自我识别率达 \textbf{73.5\%}，且自我识别能力与偏爱自身输出的打分呈线性相关。
+\item
+Wataoka 等人（\texttt{arXiv:2410.21819\space\allowbreak{}v2}）在 \textbf{33,000 条} Chatbot Arena 真实人类偏好配对上测得，GPT-4 裁判的等机会自偏好偏差（Equal Opportunity gap）高达 \textbf{0.520}——人类偏好 GPT-4 时，裁判召回率为 \textbf{94.5\%}；人类偏好对手模型时，裁判召回率骤降至 \textbf{42.5\%}。根源在于\textbf{困惑度偏好（perplexity preference）}：模型裁判无论面对谁写的文本，都会系统性高估那些落入自身低困惑度概率峰区的回答。
+\end{itemize}
+想一想这组机制叠加后的纳什均衡：只要外包质检和偏好排序由强前沿模型把关，标注员“先用前沿模型打底再轻度改写”，在通过率和返修率上就会系统性碾压纯手工撰写的高困惑度人类文本。
+
+\textbf{中美数据供应链之间唯一真正的不对称，不在人性或道德，而在“水库位置”}：美系头部实验室自己就是上游教师分布的源头水库，所以同样的供应链回流在它们身上表现为\textbf{族内稳定}；而到了追赶梯队身上，一模一样的经济与算法机制就会在输出统计里显现为\textbf{跨厂漂移与向美系主陆收敛}。
+
+
+% docs/zh/03_compute_data_isomorphism.md
+\chapter[算力走私与数据套利的结构同构]{03 · 算力走私与数据套利的结构同构}\chaptermark{算力与数据的结构同构}\label{essay-03}\hypertarget{essay-03}{}
+\editionfigure{fig3_compute_data_isomorphism}{算力执法时间线与四链结构同构}
+
+\separator
+\section{一、为什么要把显卡走私和模型蒸馏放在同一张桌上谈}
+很多人习惯把“芯片出口管制”归到半导体硬件新闻里，把“API 蒸馏与数据标注”归到软件与算法圈里，好像这是两个互不相干的平行世界。
+
+把 2025 年底至 2026 年 12 月 8 日的美国司法部（DOJ）起诉记录、商务部工业与安全局（BIS）新规，和第二章的数据与 API 账本并排摊开，你会立刻看见两层惊人的贴合：\textbf{一层是组织形态上的“结构同构”，另一层是经济激励上的“因果反馈”。}
+
+\separator
+\section{二、硬件侧的硬记录：DOJ 四大起诉案与 BIS 远程访问新规}
+先看已经进入正式司法程序与联邦公报的一手记录 \texttt{[T1]}——记住，刑事起诉书在最终定罪或认罪前属于检方指控，下面严格区分已认罪与在审起诉：
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.19\linewidth-2\tabcolsep\relax}L{\dimexpr0.22\linewidth-2\tabcolsep\relax}L{\dimexpr0.2\linewidth-2\tabcolsep\relax}L{\dimexpr0.39\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}案件与日期} & \textbf{\color{navy}核心事实与检方指控 / 认罪口径} & \textbf{\color{navy}涉及规模} & \textbf{\color{navy}证据等级} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}案件与日期} & \textbf{\color{navy}核心事实与检方指控 / 认罪口径} & \textbf{\color{navy}涉及规模} & \textbf{\color{navy}证据等级} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{Janford Realtor LLC}（2025 年 11 月 20 日） & 四名被告被控借壳名义上的美国买家，经马来西亚与泰国中转。检方指控 2024 年 10 月至 2025 年 1 月将 \texttt{400} 块 Nvidia A100 运往中国；另一起涉 \texttt{10} 台 HPE H100 系统与 \texttt{50} 块 H200 的企图被截获。 & \texttt{400} 块 A100 运出；来自中国的汇款 \texttt{>US\$3.89M} & \texttt{[T1]} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{Operation Gatekeeper / Hao Global}（2025 年 12 月 8 日） & Alan Hao Hsu 与 Hao Global LLC 已于 \textbf{2025 年 10 月 10 日正式认罪}。2024 年 10 月至 2025 年 5 月，经香港与东南亚使用虚假报关文件出口或企图出口 H100/H200；Benlin Yuan 与 Fanyue Gong 遭另案起诉。 & 出口及企图出口至少 \textbf{US\$1.60 亿}；来自中国汇款及查扣现金资产均超 \texttt{US\$5,000\space\allowbreak{}万} & \texttt{[T1]} \\
+\addlinespace[1pt]
+\textbf{Earthmade Computer}（2026 年 10 月 1 日） & Greg Lui 被控经马来西亚与新加坡转运受限 GPU 服务器；2024 年 1–10 月两家马来西亚航运公司汇入 \texttt{>US\$1.76\space\allowbreak{}亿}，另有一批 \texttt{27} 台服务器发票约 \texttt{US\$761.4\space\allowbreak{}万}。 & 指控转运总值 \textbf{>US\$3.00 亿} & \texttt{[T1]} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{Supermicro / Megaspeed}（2026 年 3 月 19 日首诉；\textbf{12 月 8 日替代起诉}） & 3 月文件指控名义买家在 2024–2025 年采购约 \textbf{US\$25 亿}美制服务器，其中至少约 \textbf{US\$5.10 亿}于 2025 年 4 月下旬至 5 月中旬转运至中国，手法包括编造第三国名义终端用户并在合规检查现场摆放无法运转的**“样机（dummy servers）”**。12 月 8 日替代起诉书将 Shuwei “Sam” Shao 与 Supermicro 联合创始人 Wally Liaw、Steven Chang 并列（经纪人 Willy Sun 已认罪），指向为新加坡云商 \textbf{Megaspeed} 采购，其中单笔订单超过 \texttt{1,000} 台服务器。 & 涉案采购约 \textbf{US\$25 亿}，指控转运至少 \textbf{US\$5.10 亿} & \texttt{[T1]} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+在司法执法之外，调查媒体补上了更宽的产业背景 \texttt{[T2]}：\emph{Financial Times} 估算 2025 年约三个月内就有价值 \textbf{\texttt{>US\$10\space\allowbreak{}亿}} 的受限 Nvidia 芯片流入中国；\emph{Bloomberg} 通过公司与融资记录追踪到上海数据中心出现了 Blackwell 服务器；\emph{Reuters} 报道了东南亚境外算力租赁潮，以及涉及阿里子公司的 \textbf{\texttt{US\$133\space\allowbreak{}亿}} Megaspeed 合同及交易记录（但公开记录无法确定全部设备的最终物理落点）。这里同样严守口径：\textbf{实物走私估算、服务器采购合同额与境外云租用容量三者存在重叠，绝不能简单相加。}
+
+正是为了堵住“不运芯片、直接买东南亚机房远程跑训练”的口子，BIS 于 \textbf{2026 年 11 月 19 日}发布并生效临时最终规则 \emph{Addressing Remote Access to Advanced Semiconductors}（\textbf{\texttt{91\space\allowbreak{}FR\space\allowbreak{}74970–74999}}，文件号 \texttt{2026-\allowbreak{}23529}）\texttt{[T1]}：
+
+\begin{itemize}
+\item
+对\textbf{印度尼西亚、马来西亚、新加坡、泰国、巴西}五国增设相关先进计算物项的许可要求；
+\item
+在 \textbf{\texttt{15\space\allowbreak{}CFR\space\allowbreak{}§\space\allowbreak{}744.24}} 新增远程访问最终用途管制：凡单一或互联数据中心的总处理性能（TPP）超过 \textbf{\texttt{12,000,000}}，且租用方总部或最终母公司位于澳门或 D:5 组国家，即落入管制（合规供应商享有 90 天过渡期）。
+\end{itemize}
+
+\subsection{案例深描：Megaspeed、黄乐与跨司法缝隙}
+如果把 2025 年 2 月至 2026 年 12 月 8 日围绕新加坡云商 \textbf{Megaspeed International} 及其前 CEO / 实际控制人\textbf{黄乐（Alice Huang）}展开的一系列一手官方记录串起来，你会看见“纸面合规墙”在十亿美元级套利梯度下究竟是如何被一层层穿透的：
+
+\begin{enumerate}
+\item
+\textbf{公司内部的“内墙穿透”（Supermicro，2025 年 2 月）}：Supermicro 在 2026 年 12 月公开确认自己就是起诉书中未具名的美国上市服务器厂商，并声明 Megaspeed 早在 \textbf{2025 年 2 月}就因未通过内部合规审查被其拉黑、从未获直接供货 \texttt{[T1]/[T2]}；但 DOJ 检方指控，联合创始人 Wally Liaw 与经纪商依然通过壳公司与假样机绕开了本公司自己的合规防线 \texttt{[T1]}。
+\item
+\textbf{跨司法管辖区的天然缝隙（新加坡 MHA，2025 年 2 月–2026 年 2 月 26 日）}：新加坡警方（SPF）与海关自 \textbf{2025 年 2 月}起独立立案调查 Megaspeed 涉服务器申报不实问题；2025 年 6 月美国 BIS 赴 Megaspeed 核查期间，新加坡警方问询了在场的黄乐并扣押其护照。\textbf{2026 年 2 月}，经与总检察署（AGC）磋商，新加坡内政部（MHA）认定本国法下\textbf{证据不足以}对黄乐提起服务器申报欺诈刑事起诉，并明确澄清\textbf{未对其展开间谍调查}；但因其在调查中故意提供不实信息以淡化对 Megaspeed 的控制权，对其发出\textbf{严厉警告（stern warning）}并\textbf{永久禁止再次入境新加坡}（黄乐取回护照后于 2026 年 2 月 26 日离境；对 Megaspeed 及其他相关方的调查仍在继续）\texttt{[T1]} \sourceid{J15}。换言之，哪怕是法治极严的中转枢纽新加坡，在域内贸易申报法下也难以单靠本国证据定罪；华盛顿直到九个月后才动用长臂规则（BIS \texttt{15\space\allowbreak{}CFR\space\allowbreak{}§\space\allowbreak{}744.24}）与纽约南区联邦起诉书（12 月 8 日）补刀。
+\item
+\textbf{顶层治理与渠道盲区的 11 天震荡（Nvidia，2026 年 11 月 12 日–23 日）}：就在 Anthropic 三层封锁生效的同一天（\textbf{11 月 12 日}），因与黄乐等私人关系披露叠加 Megaspeed 出口管制风波，\textbf{黄仁勋（Jensen Huang）}宣布辞去 Nvidia 总裁、CEO 与董事职务，CFO Colette Kress 出任临时 CEO \texttt{[T1]} \sourceid{J13}。仅 \textbf{11 天后（11 月 23 日）}，经与美国政府高层沟通并获安全评估背书，Nvidia 董事会全票恢复其总裁、CEO 与董事职务，Kress 回归 CFO \texttt{[T1]} \sourceid{J14}；但国会听证、合规审查与股东治理诉讼仍在持续。需严守归因克制：黄仁勋在国会作证称不知情 Megaspeed 向中国转运芯片，黄乐与 Megaspeed 否认不当行为，中方亦否认美方情报指控；公开记录真正坐实的是\textbf{跨国分销渠道的治理盲区与主权执法边界之间的结构性缝隙}。
+\end{enumerate}
+\separator
+\section{三、第一层关系：四条供应链的“结构同构”（推断）}
+把算力链、API 中转链、大陆外包标注链和西方专家平台链并排放在同一张架构图里，你会发现它们长着\textbf{同一套骨架}：
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.15\linewidth-2\tabcolsep\relax}L{\dimexpr0.19\linewidth-2\tabcolsep\relax}L{\dimexpr0.22\linewidth-2\tabcolsep\relax}L{\dimexpr0.24\linewidth-2\tabcolsep\relax}L{\dimexpr0.2\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}供应链} & \textbf{\color{navy}真正稀缺的投入} & \textbf{\color{navy}中间隔离层（套利枢纽）} & \textbf{\color{navy}最强公开证据} & \textbf{\color{navy}最核心的未观测空白} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}供应链} & \textbf{\color{navy}真正稀缺的投入} & \textbf{\color{navy}中间隔离层（套利枢纽）} & \textbf{\color{navy}最强公开证据} & \textbf{\color{navy}最核心的未观测空白} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{受限算力} & 前沿 GPU / HBM 或集群机时 & 经纪商、名义终端用户、东南亚云租赁、假样机 & DOJ 四案（\texttt{\$1.6\space\allowbreak{}亿}、\texttt{\$3\space\allowbreak{}亿}、\texttt{\textasciitilde{}\$25\space\allowbreak{}亿/\allowbreak{}\$5.1\space\allowbreak{}亿}）+ BIS \texttt{91\space\allowbreak{}FR\space\allowbreak{}74970} & 境内已运转的转运设备存量、具体训练任务映射 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{前沿 API 中转} & 已鉴权的前沿推理输出与 CoT & 云额度聚合商、九头蛇号池、壳公司代理、日志掮客 & Anthropic / OpenAI / GTIG 遥测、\texttt{AA26-\allowbreak{}251A}、SEC 424B4（\texttt{5\%–7\%}）、CISPA \& UCSB 审计 & 整个中转市场分母、合规开发与训练抽取占比、进检查点清单 \\
+\addlinespace[1pt]
+\textbf{中国大陆数据采购} & 专家推理、高阶标签与可验证 RL 任务 & 大厂自建平台、上市数据商、RL 创业公司、7 基地、多层转包 & 海天瑞声与数据堂财报、国家数据局 7 基地统计、行业报道 & 同一条目的端到端抽成链、已验收数据里的隐蔽代写率 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{西方专家数据采购} & 实名高阶专家与可复用 RL 环境 & Scale/Outlier、Surge、Mercor 等寡头平台 & EPFL 基线、公开时薪、Meta \texttt{\$143.5\space\allowbreak{}亿}交易、账号转售、对华 \texttt{\textasciitilde{}\$5\space\allowbreak{}亿}销售报道 & 单家实验室供应商集中度、验收样本溯源、跨境发票明细 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+这套结构同构背后的商业物理极其直白：\textbf{凡是存在剧烈稀缺与合规高墙的地方，中间商就必然演化出一个标准职能——把“名义交易对手”和“最终受益人”物理拆开。}
+
+算力经纪商用马来西亚和新加坡的空壳公司遮住显卡的最终机房；API 号池用新加坡、日本代理节点和两万个欺诈账号遮住调用方身份；多层标注转包用层层外包遮住底层工人是不是在抄 ChatGPT；西方实名认证账号黑市用 100 多个 Facebook 群组把“合规实名身份”做成可以买卖的壳。
+
+一旦某个通道被堵死（比如物理芯片检查加严、或者 OpenClaw 类第三方脚手架被踢出包月额度），受约束的资本需求并不会凭空消失——它会像流体一样顺着阻力最小的路径，转向东南亚境外租赁、灰色 API 号池和完全合法的跨洋 RL 环境采购。
+
+\separator
+\section{四、第二层关系：从算力稀缺向数据与蒸馏的“因果反馈”（假说）}
+结构同构之外，还有一条更隐蔽的经济传导链（按我们的证据纪律，这里明确标为\textbf{待进一步量化的因果假说}）：
+
+进入 2025–2026 年的推理模型（Reasoning / Agentic RL）时代以后，提升前沿能力的两大引擎是\textbf{大规模强化学习 rollout 试错}与\textbf{高质量验证环境/推理轨迹}。这两者在算力消耗上是高度不对称的：
+
+\begin{itemize}
+\item
+从零开始靠纯 RL 探索复杂软件工程、内核调试或长程 Agent 任务，需要吞噬海量的推理机时与 HBM 带宽；
+\item
+当先进 GPU 与高带宽内存的获取成本因出口管制、走私溢价与境外租赁合规摩擦而大幅抬升时，每一次无效 rollout 的边际算力成本都在飙升；
+\item
+于是，无论是\textbf{合法花钱买美系供应商已经跑通的验证环境与专家轨迹}（\textasciitilde{}5 亿美元/年的阳光管道），还是\textbf{通过灰色 API 号池直接抽取前沿教师模型的思维链（CoT）与评判结果}（Anthropic 9 月报告里的离线重放与打分清洗），在经济学上干的都是同一件事：\textbf{用外部现成的高密度信号，去替代昂贵的本土试错算力。}
+\end{itemize}
+\emph{Reuters} 与 \emph{ChinaTalk} 的多篇产业访谈都指向这一动机 \texttt{[T2]}。我们必须诚实承认：仅凭公开资料，还无法精确测出“算力溢价每上升 10\%，单家实验室会多采购多少 RL 环境或多抽多少蒸馏样本”的边际弹性；但把硬件账本和数据账本并排摆在一起，至少让人看清一件事——\textbf{芯片管制越严，数据与 API 侧的套利压力就越大。试图把算力墙和 API 墙当成两件互不干扰的事分别去修，注定会顾此失彼。}
+
+
+% docs/zh/04_porous_wall_paradox.md
+\chapter[制度风险与多孔高墙的悖论：评威权约束与一刀切封禁的手段边界]{04 · 制度风险与多孔高墙的悖论：评威权约束与一刀切封禁的手段边界}\chaptermark{多孔高墙的悖论}\label{essay-04}\hypertarget{essay-04}{}
+\editionfigure{fig4_porous_wall_paradox}{多孔高墙的逆向筛选机制与精准治理对照}
+
+\separator
+\section{一、绕不开的问题：当技术供应链撞上制度边界}
+写到这里，已经不可能假装这只是一篇纯技术或纯商业报告。无论你喜不喜欢谈政治，只要你翻开 Anthropic 2025 年 9 月 4 日的政策声明、2026 年 11 月 12 日正式落地的三层受限地区规则，或者 OpenAI 2026 年 2 月 1 日的 \emph{Cyber Special Operations} 报告，制度问题就已经直接坐在了桌面上。
+
+围绕 Anthropic 对中国等威权管辖区的强硬封锁政策，舆论场照例撕成两极：一边骂它是“麦卡锡主义”、“硅谷借地缘政治垄断市场”；另一边则叫好称“面对威权对手就该彻底脱钩，容不得半点妇人之仁”。
+
+如果丢掉阵营口号，只用一套一致的制度与实证标尺去检验——既看**“权力是否受约束、错误能否被纠正”\textbf{，也看}“政策手段到底打中了谁、漏掉了谁”**——你会得出一个两边都未必爱听、但逻辑上最诚实的判断：
+
+\begin{essayquote}
+\textbf{Anthropic 对威权体制结构性风险的诊断，大体方向站得住脚；但把这套诊断推演成按地域、国籍与 \texttt{>50\%} 股权连坐的一刀切封禁，手段过于激进，而且在 2026 年的真实供应链数据面前，正在产生严重的逆向筛选。}
+
+\end{essayquote}
+\separator
+\section{二、先说公道话：为什么它对威权风险的判断不是空穴来风}
+先看 Anthropic 2025 年 9 月 4 日原文（\emph{Updating restrictions of sales to unsupported regions}）\texttt{[T1]} 究竟是怎么立论的。它提出的核心前提并不是“某个民族或文化不可信”，而是一个明确的\textbf{法律与制度结构命题}：
+
+\begin{essayquote}
+受威权管辖区控制的企业，面临着能够强制其共享数据、配合情报机构或采取其他国家安全风险行动的法律要求——\textbf{“无论它们在哪里运营，也无论这些公司里具体个人的偏好如何”}（\emph{“regardless of where they operate or of the personal preferences of the individuals at those companies”}）。
+
+\end{essayquote}
+单看这一层制度诊断，它并非西方偏见，而是触及了一个真实存在的结构性差异：\textbf{当一个政权不存在独立司法、自由媒体、独立工会或可和平更替权力的纠错机制时，国家安全与执法机器向境内实体和公民下达指令时，受令者几乎不存在合法、低代价的拒绝与追责空间。}
+
+第一章已经摆出的 OpenAI \emph{Cyber Special Operations}（2026 年 2 月 1 日）\texttt{[T1]}，恰恰给这一制度风险提供了最刺眼的一手注脚：
+
+\begin{itemize}
+\item
+一个省级执法关联单元就可以调动数百人、上百种战术、数千个假账号，跨越国内微博微信与 300 多个海外平台，把线上大规模举报删号、伪造美国法院文件、冒充美国移民官员，与线下的国内抓捕审讯、向雇主/房东施压、在异议人士家属住处外张贴敌意海报结合起来；
+\item
+当这套系统拥有几乎零成本、全天候运转的前沿 AI 能力加持时，权力与普通个体之间的力量落差会被成倍放大。
+\end{itemize}
+在这个意义上，任何一家掌握前沿通用智能的实验室，拒绝向缺乏独立问责约束的国家监控、执法骚扰、军事与情报机器供血，同时反制系统性的违规商业抽取，\textbf{本身是正当、严肃且完全站得住脚的制度风险边界。} 否认这一点，本质上是在用“商业中立”或“反对双重标准”的辞令，给不受制约的权力开免检通行证。
+
+同样需要保持对称的是，这一制度标尺也绝非把西方大公司理想化。第三章记录的 \textbf{Nvidia 2026 年 11 月 12 日–23 日 11 天治理震荡}（以及 Supermicro 内部合规黑名单被高管与经纪商绕过的指控）正好说明：在十亿美元级套利梯度面前，美系科技巨头顶层同样会出现利益冲突与渠道盲区 \texttt{[T1]}。真正的制度差异不在“西方巨头从不犯错”，而在于当危机爆发时，独立董事会、证券披露、国会听证、司法起诉、股东诉讼与自由媒体能让问题在 11 天内被摊上桌面公开博弈与问责，而不必依赖掌权者单方面的自我克制。
+
+\separator
+\section{三、真正的破绽：一刀切手段的三重结构失灵}
+问题不在于“该不该设防”，而在于\textbf{怎么把风险边界画在现实世界里}。
+
+从 2025 年 9 月 4 日的 \texttt{>50\%} 股权红线，到 2026 年 11 月 12 日正式固化的三层封锁规则（\texttt{[T1]}：第一层封锁身处不受支持地区的一切自然人——含合规公司的差旅员工；第二层封锁注册或总部位于不受支持地区的实体及其全球所有员工——哪怕员工人在硅谷；第三层封锁由不受支持地区个人或实体多数持股/实际控制的全球实体，覆盖 Claude.ai、API、Claude Code、Cowork 及 AWS Bedrock 等云伙伴），这道墙越砌越高、越画越宽。
+
+可把前两章已经核实的一手数据直接拍在这堵墙前面，立刻会撞出三重无法回避的结构失灵：
+
+\subsection{1. 价值底线失守：把普通人与体制强行混同}
+制度分析的终点，归根到底是一个极朴素的尺度：\textbf{人是目的，不是工具。} 既不能以国家宏大叙事要求普通人充当牺牲材料，也不能以地缘战略博弈的轻率逻辑，把几千万普通开发者、独立研究者、学生、开源贡献者乃至体制的批评者，统统按护照、IP 或注册地打包归类为“敌对延伸体”。
+
+Anthropic 原文里那句“无论公司里具体个人的偏好如何”，在讨论大型受控实体配合情报机构的法律强制力时有其现实依据；但当执行层面直接蔓延为对一切位于中国大陆/港澳的自然人、独立开发者与普通私营小团队的全面封杀（甚至连合法出海创业、没有任何国家背景的小型团队也因创始人股权结构被连坐封号）时，它实际上在用\textbf{集体归责}替代\textbf{个体与实体核查}。这与自由民主社会原本标榜的“按行为而非按身份裁量”的原则本身就是相悖的。
+
+\subsection{2. 效果倒挂（逆向筛选）：拦住的是个体，漏给的是大玩家}
+如果一刀切高墙真的把所有风险都挡在了门外，支持者还可以辩称“这是必要的代价”。但 2026 年的账本无情地戳破了这一幻想：
+
+\begin{itemize}
+\item
+\textbf{真正有亿级预算、有能力做工业级蒸馏或军事/情报级部署的头部实体，根本没被这堵墙挡住。} Anthropic 自己 2026 年 9 月的报告写得明明白白：在 2025 年 9 月颁布 \texttt{>50\%} 股权禁令\textbf{整整半年之后}，2026 年 3–7 月间，七家中国大厂依然通过九头蛇号池、新加坡/日本节点、壳公司代理与离线重放，跑出了单家高达 \texttt{1.51\space\allowbreak{}亿+} 次交互的抽取规模；Anthropic 自己的 SEC Form 424B4 招股书第 151 页更正式披露，截至 2026 年 9 月 30 日的前九个月，约 \textbf{5\%–7\%} 的总营收依然来自事后查明违反使用政策或商业条款的客户 \texttt{[T1]}。
+\item
+\textbf{硬件与阳光数据链同样如此。} DOJ 2026 年 3 月与 12 月 8 日的 Supermicro/Megaspeed 起诉书记录了 \texttt{\textasciitilde{}\$25\space\allowbreak{}亿} 服务器采购与 \texttt{\ensuremath{\geq}\$5.1\space\allowbreak{}亿} 涉案转运 \texttt{[T1]}；而在完全合法的渠道里，至少 9 家美国数据商照样每年向中国实验室出售约 \textbf{\texttt{US\$5\space\allowbreak{}亿}} 的专家数据与 RL 环境 \texttt{[T2]/\allowbreak{}[T3]}。
+\item
+\textbf{谁是唯一老老实实被墙挡在门外的人？} 是买不起两万个欺诈账号、租不起东南亚万卡集群、付不起百万美元 RL 环境合同的\textbf{普通个人开发者、高校研究者和透明合规的中小团队}。
+\end{itemize}
+这就是经济学里教科书级别的\textbf{逆向筛选（Adverse Selection）}：高墙把合规成本抬到了只有工业级灰产和资本巨头才玩得起的高度，结果把守规矩的良币清出了场，把最需要防备的玩家留在了墙缝里。
+
+\subsection{3. 遥测反噬：把透明需求赶进更黑的影子 API 泥潭}
+最讽刺的副作用落在安全团队自己头上。当大量普通中文开发者和中小团队被彻底切断正规订阅与云 API 入口，他们并不会停止使用世界领先的编程与推理工具——而是成群结队涌入商业中转站与影子 API 市场。
+
+第二章已经引用了两组受控学术审计 \texttt{[T1]}：
+
+\begin{itemize}
+\item
+CISPA 实测商业影子 API 端点，\textbf{\texttt{45.83\%}（11/24）} 在底层静默替换假模型；
+\item
+UCSB/UCSD 实测 428 个代理路由，\textbf{\texttt{4.0\%}} 盗用用户凭证、\textbf{\texttt{2.1\%}} 向 Agent 工具调用注入恶意代码。
+\end{itemize}
+这不仅让无辜的普通开发者白白承受模型掺假与凭证被盗的安全风险，更造就了一片极其庞大的\textbf{高噪声灰产掩护层}：正是因为中转市场里混着海量真实普通开发者的编程与日常流量，MiniMax 才能靠“只卖美系模型的壳公司代理”自然收割有机对话，DeepSeek 与小米的请求才能与阿里第二号池混跑在同一批代理账号里，把 Anthropic 自己的边缘归因搅得一团浑水。
+
+\separator
+\section{四、如果不用“一刀切”，更克制的治理尺度长什么样？}
+批评手段过激，不能滑向“干脆彻底放任不管”的另一端。基于上面的实证，一个既守住制度风险底线、又尽量减少对普通人附带伤害的治理框架，核心是把划线标准从**“地域/身份连坐”\textbf{拉回到}“行为、实体与可验证用途”**：
+
+\begin{enumerate}
+\item
+\textbf{精准打击高风险行为模式与工业级基础设施}：继续用重火力拦截九头蛇代理池、异常高并发固定模板抽取、\texttt{thinking\space\allowbreak{}signature} 重放攻击、包月订阅倒卖（例如 2026 年 4 月 Anthropic 将第三方脚手架移出包月无限额的计费修正，就比地域连坐精准得多）以及跨平台协同取证（如 \texttt{AA26-\allowbreak{}251A} 倡导的跨厂遥测联动）。
+\item
+\textbf{针对特定高风险实体做黑名单核查，而不是对整个地区做白名单排斥}：对经查实的军工、情报、执法监控与跨境骚扰关联实体（如 \emph{Cyber Special Operations} 揭示的运作网络）维持严格禁运与零容忍封禁；而不是将一家与军政监控毫无关系、仅因创始人或股东背景涉华的普通民企或独立开发者同等视之。
+\item
+\textbf{正视合法上游的漏洞，而不是只在消费端加码}：如果美国本土供应商一边可以合法向中国头部实验室年售 5 亿美元的专家推理与 RL 环境，另一边前沿模型厂商却连海外华人学者和个人开发者的合法小额 API 调用都要一刀切封死，这套防线在逻辑上就是自相矛盾的——它惩罚的是最透明的个体，却对最核心的能力转移视而不见。
+\end{enumerate}
+这里也要诚实写下我们的\textbf{价值前提}：上述批评建立在一个明确前提之上——即\textbf{即便在真实的地缘与制度竞争中，政策制定者与科技巨头依然负有“尽量区分威权机器与普通个体、避免无差别连坐”的克制义务}。如果某个决策者明确接受“为了压低哪怕 1\% 的战略外溢风险，可以不计一切代价切断数千万普通人的合法工具使用权”，那么分歧就不再是事实之争，而是根本价值尺度之争。把事实分歧和价值前提摊开讲清，正是负责任分析的底线。
+
+
+% docs/zh/05_micro_bridge_and_falsification.md
+\chapter[落在微观指纹上的残影、空白账册与反证条件]{05 · 落在微观指纹上的残影、空白账册与反证条件}\chaptermark{微观残影与反证条件}\label{essay-05}\hypertarget{essay-05}{}
+\editionfigure{fig5_macro_to_micro_bridge}{从宏观行业 Beta 到微观骨相指纹的映射与污染分类}
+
+\separator
+\section{一、当宏观行业 Beta 照进微观显微镜：反向对照 \texttt{llm-\allowbreak{}osteology}}
+前面四章一直在算宏观大账：威胁情报、5 亿美元合法美系数据贸易、1.51 亿次级代理号池、众包作弊与裁判困惑度偏好、DOJ 走私起诉书、以及多孔高墙的逆向筛选。
+
+一个自然而然的检验问题是：\textbf{这套宏观“行业 Beta”，落在具体大模型的文本与隐状态几何上，究竟长什么样？}
+
+这里正好可以接入我们的姊妹实证仓库 \href{https://github.com/starfield17/llm-osteology}{\textbf{\texttt{llm-\allowbreak{}osteology}}}——在那个项目里，我们剥掉主题词与表面修辞，用冻结的外部 4B 开源裁判模型（\texttt{google/\allowbreak{}gemma-\allowbreak{}4-\allowbreak{}E4B} 等）对 16–18 个前沿模型拍了中英双语 X 光片（4,800 篇可控四体裁短文 + 2,699 篇 Kaggle 盲测短文）。把两边的发现放到同一张桌面上，四个原本让人摸不着头脑的微观现象瞬间有了产业侧的精准落点——同时也暴露出单靠模型文风做“蒸馏侦探”的\textbf{双向失灵}：
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.31\linewidth-2\tabcolsep\relax}L{\dimexpr0.39\linewidth-2\tabcolsep\relax}L{\dimexpr0.3\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}微观实测现象（引自 \texttt{llm-\allowbreak{}osteology}）} & \textbf{\color{navy}对应的宏观供应链机制（本仓库核实）} & \textbf{\color{navy}对归因方法论的启示} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}微观实测现象（引自 \texttt{llm-\allowbreak{}osteology}）} & \textbf{\color{navy}对应的宏观供应链机制（本仓库核实）} & \textbf{\color{navy}对归因方法论的启示} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{\texttt{glm-\allowbreak{}5.3} 紧贴 Claude 家族}：Study 1 中 GLM 有 \texttt{43\%–52\%} 落入 Claude，Study 2 英文第 42 层最近邻仍是 Claude（\texttt{0.7186}），中英均稳定靠拢。 & Anthropic 9 月报告第 150–151 页记录：智谱（\texttt{GTG-\allowbreak{}16006}，\texttt{>340\space\allowbreak{}万}次交互）在 \textbf{\texttt{GLM-\allowbreak{}5.3} 发布前}将 Claude 贯穿于清洗、打分、过滤、出题与写解全链路 \texttt{[T1]}。 & \textbf{全链路深度使用裁判/清洗器}时，行为骨架确实会在中立散文里留下跨语种的深层残影——但这仍不能单独区分其中有多少来自违规抽取、多少来自共享偏好与自动裁判。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{\texttt{deepseek-\allowbreak{}v4.1-\allowbreak{}flash} 在中立散文里离 Claude 很远}：Study 2 英文 L42 距 Claude 达 \texttt{1.431}，且中英跨语言保真度暴跌至 \texttt{21.0\%}。 & Anthropic 第 149–150 页记录：DeepSeek（\texttt{GTG-\allowbreak{}16001}，\texttt{>1,210\space\allowbreak{}万}次）专门标记并中继来自 \textbf{\texttt{Claude\space\allowbreak{}Code} / \texttt{Claude\space\allowbreak{}Agent\space\allowbreak{}SDK} / \texttt{OpenCode} 编程脚手架}的流量 \texttt{[T1]}。 & \textbf{致命的假阴性（漏判）}：如果抽取高度集中在代码/Agent 垂直域，或者后训练做了文风脱敏清洗，只测中立散文的风格探针就会把它判成“离得很远”——\textbf{“文风不像”绝不等于“没用过”。} \\
+\addlinespace[1pt]
+\textbf{\texttt{qwen4-\allowbreak{}max} 的中英双语撕裂}：Study 2 中 14 个同辈模型中英几何高度合一（Mantel \texttt{r\space\allowbreak{}=\space\allowbreak{}+0.8452}），唯独 \texttt{qwen4-\allowbreak{}max} 邻域相关暴跌至 \textbf{\texttt{r\space\allowbreak{}=\space\allowbreak{}+0.094}}——英文靠近 GLM/Haiku，中文稳守 Qwen 本土簇。 & 双轨供应链的自然投射：中文端依托深厚本土语料、阿里自建专家平台（\texttt{晓天睿士}）与国内数据基地；英文高阶推理、代码与 RL 环境的顶层供给则高度偏向美系供应商（\emph{ChinaTalk} 报道 Mercor 向阿里出售 SWE RL 环境）与针对 Opus 的 Agent/SWE 抽取池 \texttt{[T1]/\allowbreak{}[T2]}。 & \textbf{双语几何撕裂本身就是供应链分轨的体温计}：同一款模型在中英文上拉出截然不同的邻居关系，往往对应着两套来源迥异的后训练配方。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{Study 1 里的“Gemini 孤岛”}：Gemini 家族岛内留存 \texttt{97.5\%}，GPT/Kimi/Qwen 落入 Gemini 的比例只有 \texttt{0.29\%–0.57\%}，形成一片极干净的统计孤岛。 & 2024–2026 年的商业代理号池、众包偷跑默认工具与 \texttt{LLM-\allowbreak{}as-\allowbreak{}a-\allowbreak{}Judge} 自动质检，绝大多数锚定在 \textbf{GPT 与 Claude} 两大家族；直到 2026 年 2 月 Google GTIG 才首次披露针对 Gemini 的 \texttt{>10\space\allowbreak{}万}条商业蒸馏。 & \textbf{送给 2027 年的可证伪预测}：随着 2026 年末 Anthropic/OpenAI 全面收紧封禁与计费，代理池与灰产流量势必更频繁转向 Gemini 4；如果在 2027 年重跑同样的双语骨相测绘，\textbf{“Gemini 孤岛”的城墙是否出现松动}，将成为对这套供应链机制最直接的跨期实验。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+一句话收束两座仓库的关系：\textbf{\texttt{llm-\allowbreak{}osteology} 证明了为什么单看输出文风既不能当“有罪判决书”（假阳性：合法 RL 环境 + 裁判困惑度偏向 + 众包作弊也会造出相似），也不能当“无罪证明书”（假阴性：垂直域隔离与洗文风可以完美隐藏）；而 \texttt{porous-\allowbreak{}frontier} 解释了藏在这块幕布后面、规模高达数亿至数十亿美元的真实产业管道。}
+
+\separator
+\section{二、三类污染分类法：把混为一谈的“蒸馏”拆干净}
+未来任何严肃的产业、政策或学术讨论，只要还把所有跨模型分布趋同统称为“偷蒸馏”，就注定鸡同鸭讲。我们建议将导致前沿模型分布靠拢的机制严格拆分为三类：
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.31\linewidth-2\tabcolsep\relax}L{\dimexpr0.39\linewidth-2\tabcolsep\relax}L{\dimexpr0.3\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}类别} & \textbf{\color{navy}操作性定义} & \textbf{\color{navy}公开证据已能说明什么} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}类别} & \textbf{\color{navy}操作性定义} & \textbf{\color{navy}公开证据已能说明什么} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{1. 有意蒸馏（Intentional Distillation）} & 为转移能力，主动、系统性采集并摄入教师模型的输出或推理轨迹（是否违反商业条款或法律授权属独立判断）。 & 平台遥测（Anthropic、OpenAI、GTIG）、\texttt{AA26-\allowbreak{}251A} 与 SEC 424B4（\texttt{5\%–7\%}）已提供高置信度的协同抽取与商业动机证据；但要落实到某一已发布检查点的训练占比与能力增益，仍须内部训练清单与消融实验。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{2. 未披露的模型辅助标注（Undisclosed Model-Assisted Labeling）} & 标注员或外包商在客户不知情的情况下，私下使用前沿模型生成答案或改写思路，却按纯人工稿件交付结算。 & EPFL 受控审计（MTurk \texttt{33\%–46\%}）、中美工人证词、平台反作弊档案与实名账号转售黑市证实该现象在中西方均反复出现；但已验收正式训练集中的真实渗透率仍未知。 \\
+\addlinespace[1pt]
+\textbf{3. 附带的分布混合（Incidental Distributional Mixing）} & 并无复刻特定教师模型的意图，但因合规人机协作、\texttt{LLM-\allowbreak{}as-\allowbreak{}a-\allowbreak{}Judge} 困惑度筛选、共享美系/本土寡头供应商与通用 RL 仿真环境，在统计上必然产生的分布重叠。 & Wataoka / Panickssery 受控实验证实了自动裁判的系统性自偏好与困惑度倾斜，Meta–Scale 交易与 \texttt{\textasciitilde{}\$5\space\allowbreak{}亿} 合法跨境贸易证实了上游供应商与 RL 环境的高度重合。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\separator
+\section{三、未观测空白账册（诚实标出我们不知道的事）}
+按照本仓库与 \hyperref[ledger]{证据总账} 的纪律，以下 \textbf{9 个关键未知量}在截至 \textbf{2026 年 12 月 8 日} 的全部公开资料中依然缺失——任何声称已经掌握这些精确数字的外部评论，大概率是在把局部样本外推成全局事实：
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}尚未观测的关键量} & \textbf{\color{navy}查实所需的硬材料} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}尚未观测的关键量} & \textbf{\color{navy}查实所需的硬材料} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{1. 单家实验室的跨渠道预算分配}（自建专家 vs 本土外包 vs 美国供应商 vs 灰色 API） & 同口径采购订单、内部人力核算与经审计的供应商发票 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{2. 单一已发布检查点的真实摄入占比与能力增益} & 条目级训练清单、溯源哈希、教师元数据与受控消融报告 \\
+\addlinespace[1pt]
+\textbf{3. 国内数据商的前沿大模型净营收与端到端抽成链} & 将同一验收条目的客户结算、总包、各级分包与工人实得串通的作业成本核算 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{4. 长推理链与高阶英文散文的国内统一计件价} & 真实验收结算单价、评分细则难度分层与质检拒收率 \\
+\addlinespace[1pt]
+\textbf{5. 中西方已验收生产语料中的隐蔽 AI 代写率} & 对有代表性的生产验收队列开展盲法溯源审计 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{6. 全球中转 API 市场总分母与跨案账号重合率} & 保护隐私的跨平台遥测、代理路由与支付链路关联审计 \\
+\addlinespace[1pt]
+\textbf{7. Anthropic \texttt{5\%–7\%} 违规营收的地域与违规类别拆分} & 按国家/地区与违规类型（蒸馏 vs 其他条款违规）拆分的审计账单 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{8. 前沿训练中转运芯片、境外租赁与国产算力的真实占比，及其对 RL 环境采购的边际弹性} & 可核验的集群清单、训练负载日志及对应的采购决策记录 \\
+\addlinespace[1pt]
+\textbf{9. 美国数据商对华销售的买方结构与纯 RL 环境净占比} & 区分 RL 环境与普通专家数据的买卖双方发票级披露 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\separator
+\section{四、什么新证据会改变或推翻本文判断？（反证条件清单）}
+结构分析最危险的陷阱，是把自己写成一套怎么解释都能自圆其说的不可证伪剧本。以下列出 \textbf{四条清晰的可证伪红线}——只要未来出现足以触发其中任何一条的过硬一手证据，本文对应的核心判断就应当被公开修正：
+
+\begin{enumerate}
+\item
+\textbf{推翻“威胁情报高权重采信”判断的条件}：如果独立第三方审计、诉讼质证或内部文件证明，Anthropic 9 月报告中的核心号池归因、SEC 424B4 的 \texttt{5\%–7\%} 口径，或 OpenAI \emph{Cyber Special Operations} 中的 OSINT 链路存在系统性伪造或把常规合规商业代理大规模误判为定向实验室蒸馏，那么第一章确立的证据权重必须大幅下调。
+\item
+\textbf{推翻“多孔高墙制造逆向筛选”判断的条件}：如果 2027 年的后续追踪数据（如 BIS \texttt{15\space\allowbreak{}CFR\space\allowbreak{}§\space\allowbreak{}744.24} 生效满一年后的执法记录、新一轮威胁情报报告与 SEC 财报）表明，三层地域/股权封禁与远程访问管制\textbf{确实大幅压低了}头部实验室的工业级代理抽取与境外集群训练规模（而非仅把流量从 Claude 转移到 Gemini 或其他未受控节点），且影子 API 市场并未因此扩张，那么第四章关于“高墙拦个体、漏巨头”的判断就必须重写。
+\item
+\textbf{推翻“合法上游共享足以驱动显著趋同”判断的条件}：如果可控的开源基座 × 教师模型消融实验（见 \texttt{llm-\allowbreak{}osteology} 的 Study 3A 路线图）证明，共享专家任务与 RL 仿真环境本身几乎不改变隐状态与风格几何，唯有直接摄入教师模型的 token 级输出轨迹才会造成跨家族靠拢，那么第二章对“管道一”的权重估计就需要明显下修。
+\item
+\textbf{对“Gemini 孤岛 2027 预测”的直接实证检验}：如果 2026 年末至 2027 年商业中转池与众包平台大举转向 Gemini 4，但 2027 年用同一套外部中立裁判重测新发布的中美前沿模型时，Gemini 家族依然维持 \texttt{>95\%} 留存且跨岛渗入保持 \texttt{<1\%}，则说明 Gemini 孤岛的成因更多来自预训练/架构/分词器差异，而非我们推测的供应链流向偏斜。
+\end{enumerate}
+\separator
+\begin{essayquote}
+\textbf{结语}：技术边界从来不是地图上用红蓝铅笔就能一刀划断的国界线；它更像一张在极高经济梯度与制度摩擦之间持续承压的\textbf{多孔半透膜}。看清流体究竟从哪条缝隙穿过、谁在套利、谁在买单，比站在墙的哪一边高声叫好或咒骂，难得多，也重要得多。
+
+\end{essayquote}
+
+\appendix
+
+\chapter{多孔前沿 · 一手证据总账}\chaptermark{一手证据总账}\label{ledger}\hypertarget{ledger}{}
+\begin{essayquote}
+\emph{\editionlink{porous_frontier_en.pdf}{overview}{Porous Frontier} 与\hyperref[overview]{中文总览}的一手资料汇编 · 姊妹实证仓库：\href{https://github.com/starfield17/llm-osteology}{llm-osteology} · 证据截止日期：\textbf{2026 年 12 月 8 日}}
+
+\end{essayquote}
+\section{范围与证据标准}
+本账册汇集 2024–2026 年前沿 AI 生态中四个相互牵连的环节的公开一手证据：中国大陆的数据标注与合成数据生产、跨境 API 中转与蒸馏行动、受管制算力的转运与离岸租赁，以及西方专家数据供应商。
+
+本文的分析单位是\textbf{行业 Beta}，并非对单个模型追责。正如评估宽基指数要看资金流向、结构瓶颈与单位经济性，而不必查遍每家成分公司的内部账册，供应链分析要确认的是跨模型分布流动的\textbf{方向、规模与商业机制}。要做\textbf{单模型归因}，即证明某个已发布检查点的语料有多少来自某一来源、每项输入又带来了多少能力增益，外部观察者还需要逐条训练清单、运行日志与受控消融实验。
+
+下列实证主张均按三档标示来源：
+
+\begin{itemize}
+\item
+\textbf{[T1] 一手材料与受控研究}：SEC、上交所、新三板证券披露，联邦公报规则，美国司法部（DOJ）起诉与认罪记录，政府网络安全公告，供应商自行发布的威胁情报与招聘信息，以及 arXiv 或经同行评审的受控实证研究。等级标示来源类型。案件裁决前，起诉书记录的是刑事指控；平台报告反映其自身遥测；实证审计的测量范围以所列样本为限。
+\item
+\textbf{[T2] 调查与财经报道}：主要媒体依据文件、公司记录或多方访谈所作的报道，包括《金融时报》、路透社、彭博社、《福布斯》、The Information、ChinaTalk、Business Insider、404 Media、New Scientist、Inc.、36 氪与澎湃新闻。
+\item
+\textbf{[T3] 行业估算与个别陈述}：市场参与者估计、没有交易账册佐证的报价指南，或单一案例。可用来限定经济量级，无法据此推定行业均值。
+\end{itemize}
+文中明确标出分析推断与缺失的分母。
+
+\separator
+\section{1. 平台遥测与威胁情报：直接核对 Anthropic 2026 年 9 月报告}
+[T1] 2026 年 9 月 10 日，Anthropic 发布《检测与应对 AI 滥用：2026 年 9 月》（印刷页码共 154 页），回顾 2025 年 12 月至 2026 年 8 月在七类危害领域阻断的活动（第 3 页）。在“违规蒸馏与规模化滥用”专章（第 143–154 页）中，Anthropic 称，自 2026 年 2 月披露以来，已识别并阻断高置信度归因于\textbf{七家在华 AI 实验室}的工业化蒸馏行动。专章称七起行动均针对普遍可用的模型，主要是 Opus 系列，未发现针对 Mythos 5 或 Mythos Preview 的尝试。报告总览在概述 Fable/Mythos 类模型时，另列一起违规蒸馏作为例外 \sourceid{A1}。
+
+下表保留原始 PDF 的计量单位、限定词与时间窗。
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.19\linewidth-2\tabcolsep\relax}L{\dimexpr0.22\linewidth-2\tabcolsep\relax}L{\dimexpr0.2\linewidth-2\tabcolsep\relax}L{\dimexpr0.39\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}实验室与案号} & \textbf{\color{navy}观测量与时间窗} & \textbf{\color{navy}已披露的账户范围} & \textbf{\color{navy}核实活动与印刷页码} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}实验室与案号} & \textbf{\color{navy}观测量与时间窗} & \textbf{\color{navy}已披露的账户范围} & \textbf{\color{navy}核实活动与印刷页码} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{[T1] 阿里巴巴（Qwen／通义实验室）} · GTG 16005 & \textbf{逾 1.51 亿次交互}（2026 年 5–7 月）；峰值单日近 \textbf{300 万次} & 峰值超过 \textbf{3,500} 个欺诈账户；两个主池中的第一个近 \textbf{5,000} 个账户，唯一账户总数未披露 & 以固定提示抽取 Opus 4.6、4.7 的 CoT，用于 Qwen 3.5／3.6／3.7 的 SFT，重点是智能体任务、软件工程、内核开发与长时程任务。Claude 也用于辅助构建内部 RL 环境和研发模型架构。第二池部分账户同时承载 DeepSeek 与小米流量。（第 147–148 页）\sourceid{A1} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{[T1] 月之暗面（Kimi）} · GTG-16002 & \textbf{逾 2,300 万次交互}（2026 年 5–7 月）；一个 10 天窗口内中转近 \textbf{30 万条}客户请求，多数发往 Opus & 代理网络有 \textbf{5,380} 个欺诈账户，主要经新加坡和日本路由 & 将客户请求实时中转，在 Kimi 界面呈现 Claude 输出，保留交互用于训练，并借跨会话的思考签名重放获取未摘要的 CoT 轨迹。（第 148–149 页）\sourceid{A1} \\
+\addlinespace[1pt]
+\textbf{[T1] 深度求索（DeepSeek）} · GTG-16001 & 2026 年 7 月 \textbf{14 天内逾 1,210 万次交互} & 未披露；报告指出与阿里第二个账户池有重叠 & 标记经第三方或 Anthropic 编码工具（Claude Code、Claude Agent SDK、OpenCode）进入的部分用户流量，静默中转至 Claude Opus，并结合跨会话重放抽取 CoT 轨迹用于训练。（第 149–150 页）\sourceid{A1} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{[T1] 智谱（Z.ai）} · GTG-16006 & 2026 年 6–7 月 \textbf{17 天内逾 340 万次交互}；另述 6 月一个 10 天窗口内超过 \textbf{300 万次}，主要用于清洗，其中 \textbf{770,609} 条经 CoT 抽取清洗流程 & 所述 10 天 Opus 4.8 行动涉及 \textbf{273} 个欺诈账户 & 将捕获的 Claude 推理交回 Claude 清洗并规范化；在 GLM-5.3 发布前用 Claude 评判、打分、筛选训练数据，编写任务、给出解法并实现测试。另曾探查 Fable 的网络安全能力，后转向 Opus 4.6 和另一款美国前沿模型。（第 150–151 页）\sourceid{A1} \\
+\addlinespace[1pt]
+\textbf{[T1] 小米（MiMo）} · GTG-16008 & 2026 年 3–4 月 \textbf{20 天内逾 40 万次交互}（超过 40 万条请求） & 超过 \textbf{1,500} 个经代理路由的账户 & 保存 MiMo 的实时编程与聊天会话，常经 OpenClaw、OpenCode 及欧美第三方路由，随后离线交给 Claude 重放，合成 SFT/RL 样本对、重建开发环境并评判答案质量。未发现 Claude 回答直接返回小米用户的迹象。（第 151–152 页）\sourceid{A1} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{[T1] 商汤（SenseTime）} · GTG 16012 & 未披露 & 未披露 & 向第三方代理或数据商购买预先采集的用户与 Claude 交互记录，并用 Claude 编写脚本、监测蒸馏流程。（第 152–153 页）\sourceid{A1} \\
+\addlinespace[1pt]
+\textbf{[T1] MiniMax} · GTG 16003 & 9 月未披露 & 9 月未披露 & 通过未公开的壳公司运营代理服务，\textbf{仅提供 Anthropic 与 OpenAI 模型}，不提供中国模型，包括 MiniMax 自有模型。Anthropic 判断该服务旨在采集用户交互用于训练。（第 152–153 页）\sourceid{A1} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\subsection{运作模式与统计口径}
+除阿里直接使用大规模代理池采集外，一手案例还覆盖四种运作模式：
+
+\begin{enumerate}
+\item
+\textbf{实时客户中转}（月之暗面、DeepSeek，第 148–150 页）：静默转发选定的生产请求，向用户返回 Claude 输出，并保存交互记录及 CoT 用于训练。
+\item
+\textbf{离线日志重放与流水线评判}（小米、智谱，第 150–152 页）：将存储的用户会话或捕获的轨迹经 Claude 重放，用于清洗、合成、打分和筛选 SFT/RL 语料。
+\item
+\textbf{关联壳公司代理}（MiniMax，第 152–153 页）：经营只提供美国前沿模型的转售服务，以收集开发者的自然流量。
+\item
+\textbf{向第三方数据经纪商采购}（商汤，第 152–153 页）：购买商业代理及路由中介预先采集的 Claude 交互记录。
+\end{enumerate}
+\textbf{归因与分母。} [T1] Anthropic 依据账户元数据、代理网络聚类、异常请求速率和负载分配、可识别的产品或会话头，以及反复出现的提示和抽取模板进行归因。其 2026 年 2 月披露还提及 IP 关联、共用支付渠道与行业合作伙伴的交叉核对（第 147–154 页）\sourceid{A1}、\sourceid{A2}。以下两条口径可防止重复计数：
+
+\begin{itemize}
+\item
+\textbf{不同时间窗不可合并为一个经审计的总数。} 二手摘要常称“七家实验室合计逾 1.9 亿次交互”，实为五个公开下限的算术加总（逾 1.899 亿次），仍有两家未量化，代理池重叠也未厘清。第 145 页超过 12,000 种变体的未具名抽取实验、2 月披露以及智谱 10 天的清洗子项，统计范围各不相同。
+\item
+\textbf{账户地域反映的是代理所在地，池内也会混入多家租户。} 第 148 页明确证实阿里第二池账户也承载 DeepSeek 与小米的流量，直接说明商用共享代理会模糊单条请求的实际归属。
+\end{itemize}
+\subsection{交叉佐证的披露与证券文件（2026 年）}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}来源与日期} & \textbf{\color{navy}核实范围与证据效力} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}来源与日期} & \textbf{\color{navy}核实范围与证据效力} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{[T1] Google GTIG}（2026 年 2 月） & 记录了针对 Gemini、出于商业目的的对抗性蒸馏，包括一起超过 \textbf{10 万条提示}的行动，并与国家关联网络行动分别分析。\sourceid{A3} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{[T1] Anthropic}（2026 年 2 月 23 日） & 早期三起行动共披露逾 \textbf{1,600 万次}交互、约 \textbf{2.4 万个}欺诈账户：DeepSeek 逾 15 万次、月之暗面逾 340 万次、MiniMax 逾 1,300 万次。单个“九头蛇集群”同时管理超过 \textbf{2 万个}账户。\sourceid{A2} \\
+\addlinespace[1pt]
+\textbf{[T1] NSA／FBI／CISA AA26-251A}（2026 年 9 月 8 日） & 美国联合安全公告评估，在华 AI 企业借中转站与账户池跨供应商、跨云开展工业化蒸馏，并建议关联各平台遥测。为跨平台现象提供独立旁证，未审计 Anthropic 的逐实验室计数。\sourceid{A4} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{[T1] OpenAI}（2026 年 9 月及 11 月） & 披露一起 7 月 1 日开始、24–25 日达峰的协同推理抽取行动，峰期逾 \textbf{4,000 名}用户发出 \textbf{1.6 万条}相关请求，关联逾 \textbf{1.5 万名}用户的集群，在 7 月 28 日前被阻断。核心集群与月之暗面关联人员有关；未证实全群受同一方控制。11 月另称每周反蒸馏执法涉及数千至数万个账户。\sourceid{A5}、\sourceid{A6} \\
+\addlinespace[1pt]
+\textbf{[T1] OpenAI《网络特战》}（2026 年 2 月 1 日） & 封禁一个与中国执法部门有关联的个人账户。该用户请 ChatGPT 润色“网络特战”报告，并试图规划针对日本首相高市早苗的六项隐蔽影响行动。ChatGPT 拒绝，其后五项在未使用 ChatGPT 的情况下实施。报告自称一个省有 300 名操作员、超过 100 种战术和超过 300 个境外平台，并试用本地 DeepSeek-R1、Qwen2.5 和 YOLOv8。OpenAI 核实罕见标签（\#右翼共生者 \ensuremath{\rightarrow} \#右翼の共生者）、revealscum.com（“精日展览馆”）、针对李老师和 Safeguard Defenders 的重叠 X 账户、以假讣告骚扰界立建、惠博 X 账户受限及冒名账户，以及 2024 年 12 月 5 日建立的五个 Bluesky 冒名账户。OpenAI 将未经核实的说法单列，并披露自然触达较低：逾 200 个西方平台上逾 5 万条帖子中，不到 150 条超过 300 次转发或评论；YouTube 最高 4 次观看，Pixiv 最高 108 次。\sourceid{A7} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{[T1] Anthropic 支持地域及股权规则}（2025 年 9 月 4 日；2026 年 11 月正式细化） & 将地域限制扩及由总部位于不受支持地区（含中国）的实体直接或间接持股超过 \textbf{50\%} 的企业或组织，无论实际经营地点。所述理由是，法律可强制企业与威权情报机构合作，“无论企业在哪里运营，也无论员工个人意愿如何”。2026 年末在直供产品与合作云平台细化为三层：实体所在地、总部／注册地及全球员工、过半持股／控制。\sourceid{G1} \\
+\addlinespace[1pt]
+\textbf{[T1] Anthropic SEC 424B4 招股书}（第 151 页）与 \textbf{[T2]《金融时报》}（2026 年 10 月 15 日） & 《金融时报》称，Anthropic 告知潜在 IPO 投资人，蒸馏约占收入的 5\%–7\%。正式招股书 424B4 第 151 页管理层讨论估计，截至 2026 年 9 月 30 日止九个月，约 \textbf{5\%–7\% 的总营收}来自事后发现违反使用政策\textbf{或商业条款}的客户。其中包含蒸馏与其他违规，未提供中国或实验室层面的拆分。\sourceid{A8}、\sourceid{A9} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\separator
+\section{2. 中国大陆的 AI 标注与合成数据供应链}
+中国大陆后训练数据产业分成四个运作层级，同一采购项目往往既有实验室直招，也有外部供应商。
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}层级} & \textbf{\color{navy}代表机构与已核实范围} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}层级} & \textbf{\color{navy}代表机构与已核实范围} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{1. 实验室自营专家平台} & [T2] 字节跳动 Xpert、阿里晓天睿士与腾讯 AI Expert 跳过多层转包，按实验室自定准则直接招募理工、金融和医疗专家。\sourceid{D1} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{2. 上市及成熟数据商} & [T1] \textbf{海天瑞声}（688787.SH）与\textbf{数据堂}（831428.NQ）披露经审计财报。数据堂推介 RLHF 回答排序与评分；海天瑞声报告扩大模型辅助预标注与人机混合质检。\sourceid{D2}、\sourceid{D3}、\sourceid{D4}、\sourceid{D6} \\
+\addlinespace[1pt]
+\textbf{3. 专业 RL 环境初创企业} & [T2] 36 氪记录了新兴供应商，销售带可验证自动反馈的可执行 \textbf{RL 环境}，而非逐条标注。[T1] 鼎晖投资支持的\textbf{原壤智能}（Humanlaya）是具名案例，覆盖专家招募、环境工程与基准评测。\sourceid{D7}、\sourceid{D13} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{4. 区域基地与众包} & [T1] 国家数据局跟踪成都、沈阳、合肥、长沙、海口、保定、大同 \textbf{7 个国家级数据标注基地}。截至 2025 年 3 月，生态统计为标注 \textbf{17,282 TB}、建设 \textbf{335 套}行业数据集、支持 \textbf{121 个}国产模型，涉及 \textbf{223 家}企业、\textbf{5.8 万名}从业者，相关产值超过 \textbf{83 亿元}。\sourceid{D8} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\subsection{上市数据商财务表现（[T1]，合并口径，人民币）}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.25\linewidth-2\tabcolsep\relax}R{\dimexpr0.17\linewidth-2\tabcolsep\relax}R{\dimexpr0.19\linewidth-2\tabcolsep\relax}R{\dimexpr0.14\linewidth-2\tabcolsep\relax}R{\dimexpr0.25\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}发行人及期间} & \textbf{\color{navy}营收（万元）} & \textbf{\color{navy}归母净利（万元）} & \textbf{\color{navy}毛利率} & \textbf{\color{navy}经营现金流净额（万元）} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}发行人及期间} & \textbf{\color{navy}营收（万元）} & \textbf{\color{navy}归母净利（万元）} & \textbf{\color{navy}毛利率} & \textbf{\color{navy}经营现金流净额（万元）} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{海天瑞声 2025 年} \sourceid{D2} & 37,697.201648 & 1,411.846280 & 48.08\% & 177.256002 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{海天瑞声 2026 年上半年} \sourceid{D3} & 19,188.087416 & 977.285669 & 49.10\% & 70.920557 \\
+\addlinespace[1pt]
+\textbf{数据堂 2025 年（重述）} \sourceid{D4} & 36,234.583702 & 5,734.976113 & 49.94\% & 3,612.497644 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{数据堂 2026 年上半年} \sourceid{D5} & 18,032.348550 & 3,312.786138 & 54.12\% & 5,614.377053 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+[T1] 经审计的财务报告显示，劳动密集的定制服务与可复用数据集存在利润率分化：
+
+\begin{itemize}
+\item
+\textbf{海天瑞声} 2025 年营收增长 \textbf{59.00\%}，其中境内 2.1936 亿元、境外 1.5761 亿元；前五大客户占 46.20\%。语音 1.5034 亿元、计算机视觉 1.4786 亿元、自然语言处理 5,113 万元、训练数据应用服务 2,764 万元。随低毛利定制服务扩张，合并毛利率下降 \textbf{18.38 个百分点}至 48.08\%，经营现金流缩至 177 万元。2026 年上半年营收增长 22.45\%，经营现金流主要由专项政府补助支撑 \sourceid{D2}、\sourceid{D3}。
+\item
+\textbf{数据堂}重述 2025 年净利为 5,735 万元，取代此前的 5,774 万元。合同收入分为基础数据资源 1.5944 亿元、基础数据生产 1.6610 亿元及其他服务 3,677 万元。2026 年上半年营收增长 44.33\%，毛利率升至 54.12\%，经营现金流为 5,614 万元 \sourceid{D4}、\sourceid{D5}、\sourceid{D9}。两家均未单列仅来自前沿大模型的收入。
+\end{itemize}
+\subsection{价格分化与自动裁判的选择偏差}
+公开记录显示不同技能层级的价格差距极大。同类任务从客户支付到工人所得之间的利润分配，尚无完整的审计记录。
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}层级或指标} & \textbf{\color{navy}公开观察与适用范围} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}层级或指标} & \textbf{\color{navy}公开观察与适用范围} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{普通标注报酬} & [T2] 36 氪记录了自动预标注普及后，图像标注单价从 \textbf{0.50 元降至 0.04 元}。\sourceid{D10} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{国内专家报酬} & [T2] 招聘报道引述阿里专家岗位报价 \textbf{50–1,000 元／小时}。[T3] 一位参与的博士自述实际所得为 \textbf{100–300 元／小时}。挂牌上限、工人实收与客户计费口径有别。\sourceid{D1} \\
+\addlinespace[1pt]
+\textbf{采购端参考报价} & [T3] 国内二手行业资料引述百度智能云采购指南：SFT \textbf{50–300 元}，偏好排序 \textbf{500–2,000 元}，用户轨迹 \textbf{1,000–3,000 元}，复杂智能体工作流 \textbf{5,000–10,000 元}。这些仅为未经核实的参考价，未能独立获取原指南与成交账册加以核对。\sourceid{D11} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{极低端转包} & [T3] 一则广为流传的行业个案称，原价 \textbf{50 元／条}的订单经四层转包，学生实收 \textbf{1.50–3.00 元／条}（3\%–6\%）。可说明低端利润的层层耗散，无法推算全行业抽成。\sourceid{D12} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\textbf{大模型裁判作为隐性的筛选器。} [T1] 受控研究表明，即使没有明确要求模仿竞争对手，基于模型的质检也可能放大跨模型趋同。Panickssery、Bowman 与 Feng（arXiv:2404.13076）发现，在新闻摘要任务中，GPT-4 零样本识别自身生成内容的比例为 \textbf{73.5\%}，且自我识别与偏向自身的评分呈线性相关 \sourceid{P1}。Wataoka 等（arXiv:2410.21819）在 33,000 组 Chatbot Arena 对照中测得 GPT-4 的\textbf{等机会自偏差为 0.520}：人类偏好 GPT-4 回答时召回率为 \textbf{94.5\%}，偏好其他模型时为 \textbf{42.5\%}。这一偏差源于\textbf{困惑度偏好}：无论作者是谁，模型裁判都会系统性地抬高贴合自身概率分布、困惑度较低的回答的评分 \sourceid{P2}。当流水线用前沿模型自动把关，先用前沿模型起草再略加修改的供稿者，便比真正由人写作、困惑度较高的稿件更容易通过。
+
+\separator
+\section{3. 跨境 API 中转站与影子 API 取证}
+商用中转商在境内提供统一入口，接入受限的境外模型。报道涉及五类上游来路，各自的市场份额仍未观测。
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}上游来路} & \textbf{\color{navy}核实证据与边界} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}上游来路} & \textbf{\color{navy}核实证据与边界} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{获授权的云或企业转售} & [T1] Bedrock、Vertex 与 Azure 等云平台按商业条款分发第三方模型。[T2] 报道区分授权网关与未获授权的转售商。\sourceid{R1}、\sourceid{R2} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{创业补贴额度转用} & [T1] AWS Activate 为初创企业提供最高 \textbf{20 万美元}额度，可用于 Amazon Bedrock 上的第三方基础模型。[T2] 36 氪报道了通过壳实体将补贴额度挪用于转售。\sourceid{R1}、\sourceid{R3} \\
+\addlinespace[1pt]
+\textbf{汇集编程套餐与个人订阅} & [T2] 36 氪与澎湃新闻记录了将固定费率开发者或个人套餐打包、再按量转售为 API 的做法。[T3] 投稿报道所引报价为官方 API 价格的 \textbf{20\%–50\%}，实际交付的模型身份及净利润未经审计。\sourceid{R2}、\sourceid{R3} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{转售编程工具所附权益} & [T2] 36 氪描述了未经授权抽取第三方 IDE／编程工具所附推理额度的现象。\sourceid{R3} \\
+\addlinespace[1pt]
+\textbf{欺诈账户、模型替换及交互记录转售} & [T1] Anthropic 记录了盗取或欺诈获取的凭证，以及代理记录并转售用户交互的案例。受控端点审计另行证实存在偷换模型。\sourceid{A1}、\sourceid{A2}、\sourceid{P3} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\emph{价格推断：} 中转若能长期以远低于官方按量费率的价格供货，必然用了不等价的投入，例如补贴额度、汇集的固定费率订阅、欺诈凭证、悄悄换用较便宜的模型，或对留存提示进行二次变现。
+
+\subsection{影子 API 受控安全审计（[T1]）}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}研究} & \textbf{\color{navy}已核实样本与结果} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}研究} & \textbf{\color{navy}已核实样本与结果} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{CISPA}，\emph{Real Money, Fake Models}（arXiv:2603.01919 v3，第 3–5 节、表 3）\sourceid{P3} & 扫描 \textbf{187 篇}已发表论文，发现其中引用 \textbf{17 家}影子 API 供应商。主动指纹审计测试了 \textbf{3 家代表性服务商的 24 个端点}：**11/24（45.83\%）**未通过模型身份校验，**3/24（12.50\%）**复查时的输出分布明显偏移。中文二手资料常把发现的 17 家与主动审计的 3 家、24 个端点混为一谈。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{UCSB／UCSD／Fuzzland}，\emph{Your Agent Is Mine}（arXiv:2604.08407 v1）\sourceid{P4} & 测试 \textbf{428 个}路由（28 个付费、400 个免费的便利样本）；**9/428（2.1\%）**向智能体工具调用注入恶意代码，**17/428（4.0\%）**盗用研究人员布设的凭证。另一次诱饵实验捕获 \textbf{440 个 Codex 会话}、\textbf{20 亿个计费 token}及 \textbf{99 份暴露凭证}，与 428 个路由的审计分母有别。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\textbf{2026 年执法与计费收紧。} [T2] 2026 年 4 月 4 日，Anthropic 将符合条件的第三方工具流量（含 OpenClaw）从 Claude 固定费率订阅额度中移出，改为独立按量计费，强化订阅与 API 的结算边界（[T1]）\sourceid{R4}、\sourceid{R5}。另据澎湃新闻一篇投稿，1 月 OAuth 审查趋严，5 月上海警方拘留网名“西瓜的皮”的中转经营者，37 天后取保。未见正式警方或法院记录，暂列 [T3] \sourceid{R2}。
+
+\separator
+\section{4. 算力走私与离岸租赁：结构同构及因果反馈}
+\subsection{美国司法部执法记录（[T1]）}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}案件与披露日期} & \textbf{\color{navy}官方指控或已裁决事实} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}案件与披露日期} & \textbf{\color{navy}官方指控或已裁决事实} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{Janford Realtor LLC}（2025 年 11 月 20 日）\sourceid{J1} & 四名被告被控使用名义上的美国买方，经马来西亚与泰国转运。2024 年 10 月至 2025 年 1 月间，据称向中国出口 \textbf{400 块 A100 GPU}；涉及 \textbf{10 套 HPE H100 系统}与 \textbf{50 块 H200 GPU}的出口尝试被阻断；指称来自中国的电汇逾 \textbf{389 万美元}。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{Operation Gatekeeper／Hao Global}（2025 年 12 月 8 日）\sourceid{J2} & Alan Hao Hsu 与 Hao Global LLC 于 \textbf{2025 年 10 月 10 日}认罪，涉及 2024 年 10 月至 2025 年 5 月间使用伪造文件，经香港和东南亚出口或企图出口至少 \textbf{1.6 亿美元}的 H100/H200（来自中国的电汇逾 5,000 万美元，查扣资产及现金逾 5,000 万美元）。另宣布起诉 Benlin Yuan 与 Fanyue Gong。 \\
+\addlinespace[1pt]
+\textbf{Earthmade Computer}（2026 年 10 月 1 日）\sourceid{J3} & Greg Lui 被控经马来西亚和新加坡转运逾 \textbf{3 亿美元}的受管制 GPU 服务器。2024 年 1–10 月两家马来西亚货运公司汇款超过 \textbf{1.76 亿美元}；其中一批有记录的 27 台服务器开票约 \textbf{761.4 万美元}。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{Supermicro／Megaspeed}（2026 年 3 月 19 日、12 月 8 日）\sourceid{J4}、\sourceid{J5}、\sourceid{J6} & 3 月起诉通报指称，名义买家在 2024–2025 年购入约 \textbf{25 亿美元}美国服务器，其中至少约 \textbf{5.1 亿美元}在 2025 年 4 月下旬至 5 月中旬转运中国，借助第三国名义最终用户，并在查验地点摆放不能运行的样机。\textbf{12 月 8 日}替代起诉书在超微联合创始人 Wally Liaw 和 Steven Chang 之外新增 Shuwei “Sam” Shao。中间人 Willy Sun 已认罪。起诉书指称采购系为新加坡云运营商 \textbf{Megaspeed}，涉及一笔超过 \textbf{1,000 台}服务器的订购请求。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\textbf{黑市贸易、离岸租赁与 BIS 收紧。} [T2] 《金融时报》估计，2025 年约三个月内，有逾 \textbf{10 亿美元}的受管制英伟达芯片流入中国 \sourceid{J7}。彭博社从企业与融资记录追查到上海一座数据中心项目的 Blackwell 服务器 \sourceid{J9}。路透社报道东南亚离岸算力租赁普遍存在，并在 Megaspeed 内部记录中发现涉及阿里子公司的 \textbf{133 亿美元}合同或交易；这些记录无法确定全部硬件的实物去向 \sourceid{J8}、\sourceid{J12}。实物进口、服务器合同额与租赁云容量的范围重叠，不能加总。
+
+[T1] 2026 年 11 月 19 日，BIS 发布并实施临时最终规则《规范对先进半导体的远程访问》（\textbf{91 FR 74970–74999}，联邦公报文件 \textbf{2026-23529}）。规则对发往\textbf{印度尼西亚、马来西亚、新加坡、泰国和巴西}的受涵盖先进计算物项增设目的地许可要求，并在 \textbf{15 CFR § 744.24} 设置远程访问最终用途管制。一个或互联的数据中心的总处理性能（TPP）超过 \textbf{12,000,000}，且所服务企业本身或最终母公司总部位于澳门或 D:5 国家组时，触发该管制。合格供应商享有 90 日过渡期 \sourceid{J10}。
+
+\textbf{Megaspeed 跨司法缝隙与 Nvidia 领导层震荡（[T1]）。} 新加坡警方（SPF）与海关自 2025 年 2 月起独立调查 Megaspeed International Pte Ltd，并在 2025 年 6 月美国 BIS 赴 Megaspeed 核查期间问询了在场的前 CEO 与实际控制人\textbf{黄乐（Alice Huang）}并扣押其护照。2026 年 2 月，新加坡内政部（MHA）经与总检察署（AGC）磋商，认定证据\textbf{不足以}按本国法就服务器申报不实对黄乐提起刑事起诉，并澄清\textbf{未对其展开间谍调查}；因其在问询中故意提供不实信息淡化自身角色，警方对其发出\textbf{严厉警告}，并在其于 \textbf{2026 年 2 月 26 日}离境后\textbf{永久禁止其再次入境新加坡} \sourceid{J15}。Supermicro 在 2026 年 12 月替代起诉书公布后另行声明，Megaspeed 早在 \textbf{2025 年 2 月}即因未通过内部合规审查被拉黑为禁止直接供货客户（[T2]）。\textbf{2026 年 11 月 12 日}，因私人关系披露叠加 Megaspeed 出口管制风波，Nvidia 宣布 CEO \textbf{黄仁勋}立即辞职（由 CFO Colette Kress 任临时 CEO）\sourceid{J13}；\textbf{11 月 23 日}，Nvidia 董事会经与美国政府高层沟通并确认不存在国家安全风险后，全票恢复黄仁勋职务 \sourceid{J14}，国会听证与治理调查仍在继续（黄仁勋作证称不知情 Megaspeed 转运芯片；黄乐与 Megaspeed 均否认不当行为）。
+
+\subsection{结构同构与因果反馈}
+\begin{itemize}
+\item
+\textbf{结构同构（推断）。} 算力、API 与标注面临的准入摩擦不会消除刚性需求，却会留下由层层中介变现的套利空间，让供应商的名义交易对手与终端使用者脱节。硬件链条模糊机器去向；API 中转模糊调用者身份；标注转包模糊样本来源；专家平台介入真人身份与作业真实性的认证。实物或合同上的关口一旦收紧，交易便移到更轻、更难审计的层级：\textbf{实体芯片 \ensuremath{\rightarrow} 离岸云租赁 \ensuremath{\rightarrow} 汇集的 API token \ensuremath{\rightarrow} 合法交易的 RL 环境}。
+\item
+\textbf{因果反馈（假说）。} 算力及 HBM 稀缺与后训练数据采购还存在经济联系。推理密集的 RL rollout 与探索性任务校准都消耗大量算力。出口管制抬高前沿 GPU 和 HBM 带宽的有效成本时（[T2] 路透社、ChinaTalk \sourceid{J11}、\sourceid{W8}），购买外部验证的 RL 环境或收集前沿教师的轨迹，可用高信息密度的外部信号替代昂贵的试错 rollout。公开记录能确认渠道与经济激励，无法测量各实验室决策的确切边际弹性。
+\end{itemize}
+\separator
+\section{5. 西方专家数据的镜像与每年约 5 亿美元的对华贸易}
+供应链污染与供应商集中是全球性的结构现象，中国也在其中。
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}观察} & \textbf{\color{navy}已核实证据与适用范围} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}观察} & \textbf{\color{navy}已核实证据与适用范围} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{众包作弊的受控基线} & [T1] EPFL 的 Veselovsky、Ribeiro 和 West（arXiv:2306.07899）估计，Amazon Mechanical Turk 医疗摘要任务的 LLM 使用比例随分类器阈值而异，为 \textbf{33\%–46\%}。这是特定任务的基线，能否外推至高薪专家网络仍待测量。\sourceid{P5} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{西方平台上有记录的 AI 辅助作弊} & [T2] 404 Media 报道 OpenAI 项目的承包工因使用 AI 而被解雇；New Scientist 采访了承认使用聊天机器人的训练工人；Inc. 披露 Scale／Remotasks 关于“GPT 生成的思路”的内部反垃圾文件。这些材料证实事件反复发生，无法给出验收数据集中的比例。\sourceid{W1}、\sourceid{W2}、\sourceid{W3} \\
+\addlinespace[1pt]
+\textbf{认证账户转售市场} & [T2] Business Insider 发现至少 \textbf{100 个 Facebook 群组}在买卖 Outlier、Surge、Mercor 和 Prolific 的真假账户，四家平台均禁止转售。只要经认证的准入可带来租金，就会出现类似 API 账户池的市场。\sourceid{W4} \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{寡头集中与 Meta–Scale 冲击} & [T1] 据 Scale 交易法律顾问 Wilson Sonsini，Meta 于 2025 年 6 月投资 \textbf{143.5 亿美元}，对应估值逾 \textbf{290 亿美元}，据报道获 Scale AI \textbf{49\%} 无投票权股权，并延揽其 CEO Alexandr Wang。[T2] 路透社称 Scale 最大客户 Google 转向解除合作，加快采购向 Surge AI 与 Mercor 迁移。[T2] The Information 记录头部实验室同时使用 Scale 与 Surge；[T1] Outlier 宣称贡献者超过 \textbf{90 万人}。\sourceid{W5}、\sourceid{W6}、\sourceid{W7}、\sourceid{W11} \\
+\addlinespace[1pt]
+\textbf{西方专家实时挂牌报酬} & [T1] Mercor 2026 年 12 月 7 日的快照显示，通常挂牌价整体为 \textbf{68–100 美元／小时}、软件工程 \textbf{70–120 美元／小时}、医学 \textbf{150–172.50 美元／小时}，顶尖专科最高 \textbf{350 美元／小时}。抽样的 Outlier 招聘显示，通用编程最高 \textbf{30 美元／小时}，印度核心编程平均 \textbf{13.75 美元／小时}。\sourceid{W10}、\sourceid{W11} \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\subsection{每年约 5 亿美元的合法美国对华供给}
+[T3] 《福布斯》（2026 年 8 月 5 日）报道、ChinaTalk（2026 年 11 月 11 日，\emph{Piggybacking to the Frontier}）梳理的行业估计称，美国数据商对中国 AI 实验室的年销售额约为 \textbf{5 亿美元}，涵盖专家推理、编程、评测及 RL 环境等\textbf{全部训练数据类别}，RL 环境单项份额未披露 \sourceid{W8}、\sourceid{W9}。[T2] ChinaTalk 列出 \textbf{9 家}证据充分程度不同的美国供应商，称获得 Mercor 向阿里销售软件工程 RL 环境的证据，并汇集 ChinaTalk、《福布斯》与 SemiAnalysis 关于 Surge AI 与中国实验室联系的报道，同时明确无法独立核实 AfterQuery 据称在中国的销售 \sourceid{W8}、\sourceid{W9}、\sourceid{W12}。
+
+\textbf{与模型骨相研究的关系。} 即使没有未经授权的 API 抓取，东西方实验室从同一批美国寡头专家网络购买验证过的任务、评分准则和 RL 环境，也会共享上游优化目标。这是行为趋同的一条完全合法的管道，在英语占比较高的编程、推理和散文中尤其如此。
+
+\separator
+\section{6. 统一对照与三类污染}
+\subsection{四层供应链比较}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.15\linewidth-2\tabcolsep\relax}L{\dimexpr0.19\linewidth-2\tabcolsep\relax}L{\dimexpr0.22\linewidth-2\tabcolsep\relax}L{\dimexpr0.24\linewidth-2\tabcolsep\relax}L{\dimexpr0.2\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}供应链} & \textbf{\color{navy}稀缺或受管制投入} & \textbf{\color{navy}中介与转移机制} & \textbf{\color{navy}最强公开证据} & \textbf{\color{navy}主要观测空白} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}供应链} & \textbf{\color{navy}稀缺或受管制投入} & \textbf{\color{navy}中介与转移机制} & \textbf{\color{navy}最强公开证据} & \textbf{\color{navy}主要观测空白} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{受限算力} & 前沿 GPU、HBM 或其运行时长 & 经纪商、名义最终用户与境外云，转移实物控制权或出租远程容量 & [T1] DOJ 起诉及认罪记录（1.6 亿、3 亿、约 25 亿／5.1 亿美元）；BIS 91 FR 74970 \sourceid{J1}、\sourceid{J2}、\sourceid{J4}、\sourceid{J10} & 转运设备的总装机量及各训练任务的实际负载 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{前沿 API 中转} & 有认证的前沿推理访问 & 云聚合商、九头蛇代理集群、壳代理与交互记录经纪商 & [T1] Anthropic／OpenAI／GTIG 遥测、CISA AA26-251A、SEC 424B4（5\%–7\%）、CISPA 与 UCSB 审计 \sourceid{A1}、\sourceid{A2}、\sourceid{A9}、\sourceid{P3}、\sourceid{P4} & 中转市场总分母、合法用途与训练用途占比、检查点摄入量 \\
+\addlinespace[1pt]
+\textbf{中国大陆数据采购} & 专家推理、标注与可验证 RL 任务 & 实验室专家平台、上市数据商、RL 初创企业、7 个国家数据局基地及地方转包商 & [T1] 海天瑞声和数据堂经审计的财报、国家数据局基地统计；[T2] 专家招聘与 RL 创业报道 \sourceid{D1}、\sourceid{D2}、\sourceid{D4}、\sourceid{D7}、\sourceid{D8} & 同一条样本上从客户到工人的经审计利润分配，以及未被发现的 AI 辅助率 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{西方专家数据采购} & 经认证的领域专家、可复用 RL 环境 & Scale／Outlier、Surge、Mercor 等寡头平台出售劳务或核验过的任务 & [T1] EPFL 基线、实时挂牌时薪、143.5 亿美元 Meta 投资；[T2] 作弊、账户转售及对华销售报道 \sourceid{P5}、\sourceid{W4}、\sourceid{W5}、\sourceid{W8}、\sourceid{W10} & 各实验室供应商集中度、验收样本来源及跨境发票明细 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\subsection{三类污染的定义}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.22\linewidth-2\tabcolsep\relax}L{\dimexpr0.38\linewidth-2\tabcolsep\relax}L{\dimexpr0.4\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}类别} & \textbf{\color{navy}操作定义} & \textbf{\color{navy}公开证据支持的范围} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}类别} & \textbf{\color{navy}操作定义} & \textbf{\color{navy}公开证据支持的范围} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{1. 主动蒸馏} & 有意采集并摄入教师模型输出或推理轨迹以转移能力；是否获得授权属于另一法律维度。 & [T1] 平台高置信度遥测证实协同抽取，并归因部分交互用于训练 \sourceid{A1}、\sourceid{A5}。检查点级证明仍须将采集到的交互与训练清单对应。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{2. 未披露的模型辅助标注} & 人类供稿者暗中使用前沿模型，所交工作仍以人工撰写或人工评判出售。 & [T1] MTurk 特定任务审计（33\%–46\%）\sourceid{P5}；[T2] 爆料、处罚及内部反垃圾报道 \sourceid{W1}、\sourceid{W2}、\sourceid{W3}。验收语料中的比例仍未测量。 \\
+\addlinespace[1pt]
+\textbf{3. 偶发的分布混合} & 合法的人机协作、大模型裁判筛选、共享上游供应商与 RL 环境，使多家实验室的分布重叠，无须有复制特定教师的意图。 & [T1] 自偏好与困惑度偏差的受控实验 \sourceid{P1}、\sourceid{P2}；[T2] 寡头供应商共享与 RL 环境跨境销售 \sourceid{W7}、\sourceid{W8}。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\emph{文体测量与模型骨相分析的要点。} 散文表现或隐藏状态几何的接近，与上述三类污染、趋同的 RLHF 及共享公开语料都相容。反过来，局限于特定领域的蒸馏（如专攻编码工具）或后训练阶段的风格清洗，也可能让中性散文与教师相距甚远。
+
+\separator
+\section{7. 未观测空白账册}
+公开材料无法验证下列指标在单家实验室层面的精确比例。
+
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.27\linewidth-2\tabcolsep\relax}L{\dimexpr0.73\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}未观测量} & \textbf{\color{navy}确认所需的证据} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}未观测量} & \textbf{\color{navy}确认所需的证据} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{各实验室的预算分配}（内部、国内外包、跨境美国供应商和灰色 API） & 可比的采购订单、内部用工账及经审计的供应商发票。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{检查点级数据摄入与能力增益} & 训练清单、逐条来源哈希、教师元数据与受控消融。 \\
+\addlinespace[1pt]
+\textbf{大陆数据商的前沿大模型收入与全链抽成} & 按活动核算成本，在相同验收样本上匹配客户、总包、转包与工人结算。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{国内长 CoT 与高规格英语散文的标准件价} & 已验收条目的合同单价、评分难度与质检拒收率。 \\
+\addlinespace[1pt]
+\textbf{中西方验收数据集中未披露 AI 辅助的实际占比} & 对具有代表性的已验收生产队列开展盲法来源审计。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{中转市场的完整分母与跨案账户重叠} & 在保护隐私的前提下跨平台关联遥测、代理路由及支付渠道。 \\
+\addlinespace[1pt]
+\textbf{Anthropic 的 5\%–7\% 收入按地域、违规类型拆分} & 按国家和违规类别分类的结算账册，以及明确的分摊规则。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{前沿训练中转运、租赁与本土算力的准确占比，以及对 RL 采购的边际因果效应} & 将核验过的集群资产清册与负载日志同采购决策对应。 \\
+\addlinespace[1pt]
+\textbf{美国供应商对华销售的买方构成与纯 RL 环境份额} & 供应商和买方的逐张发票披露，区分 RL 环境与一般数据销售。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\separator
+\section{8. 已核实参考资料}\label{ledger-sources}\hypertarget{ledger-sources}{}
+\subsection{一手与官方来源（[T1]）}
+\begin{ledger}
+\begin{longtable}{L{\dimexpr0.16\linewidth-2\tabcolsep\relax}L{\dimexpr0.84\linewidth-2\tabcolsep\relax}}
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}编号} & \textbf{\color{navy}来源及精确位置} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{wash}
+\textbf{\color{navy}编号} & \textbf{\color{navy}来源及精确位置} \\
+\midrule
+\endhead
+\midrule\endfoot
+\bottomrule\endlastfoot
+\textbf{A1} & \href{https://www.anthropic.com/threat-intelligence-report-september-2026}{Anthropic《检测与应对 AI 滥用：2026 年 9 月》}（2026 年 9 月 10 日），印刷第 3 页及第 143–154 页。\href{https://assets.claude.com/e50be2e51e7695dc4b1366a37a245a597377d3b5.pdf#page=143}{发布方 PDF}。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{A2–A4} & \href{https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks}{Anthropic 2026 年 2 月 23 日披露}；\href{https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use}{Google GTIG 2026 年 2 月 AI 威胁追踪}（“对抗性蒸馏”）；\href{https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4592113/nsa-and-others-warn-china-based-ai-companies-are-distilling-us-frontier-ai-mode/}{NSA 通报}介绍 NSA／FBI／CISA 联合公告 \href{https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a}{AA26-251A}（2026 年 9 月 8 日）。 \\
+\addlinespace[1pt]
+\textbf{A5–A7} & \href{https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign/}{OpenAI《阻断协同模型蒸馏行动》}；\href{https://openai.com/index/combatting-adversarial-distillation/}{《应对对抗性蒸馏》}（2026 年 11 月 20 日）；\href{https://openai.com/index/disrupting-malicious-uses-of-ai-cyber-special-operations/}{《网络特战》}（2026 年 2 月 1 日）。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{G1} & \href{https://www.anthropic.com/news/updating-restrictions-of-sales-to-unsupported-regions}{Anthropic《更新对不受支持地区的销售限制》}（2025 年 9 月 4 日）。 \\
+\addlinespace[1pt]
+\textbf{A9} & \href{https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm}{Anthropic PBC 最终招股书 424B4}，第 151 页（管理层讨论与分析中的收入说明）。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{D2–D6、D8–D9、D13} & \href{https://static.cninfo.com.cn/finalpage/2026-04-24/1225168273.PDF}{海天瑞声 2025 年年报}、\href{https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12548716&stockid=688787}{2026 年半年报}；\href{https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202606171823637218&pageIndex=19}{数据堂 2025 年重述财报}及\href{https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202606171823637218&pageIndex=22}{经营现金流说明}，\href{https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202608271828548712&pageIndex=2}{数据堂 2026 年半年报}及\href{https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202608271828548712&pageIndex=3}{现金流续页}；\href{https://www.datatang.com/largemodel}{数据堂大模型服务}；\href{https://www.nda.gov.cn/sjj/swdt/mtsy/0319/20250319192107709714390_pc.html}{国家数据局七基地通报}（2025 年 3 月）；\href{https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202604291821753233}{数据堂 2025 年原年报}（重述部分以重述为准）；\href{https://media.qimingpian.cn/2026/09/09/b0252a2d46e0fe0457ba285a75f61dee.html}{鼎晖投资原壤智能公告}。 \\
+\addlinespace[1pt]
+\textbf{P1–P5} & \href{https://arxiv.org/abs/2404.13076}{Panickssery 等，arXiv:2404.13076}；\href{https://arxiv.org/abs/2410.21819v2}{Wataoka 等，arXiv:2410.21819v2}；\href{https://arxiv.org/html/2603.01919v3}{CISPA，arXiv:2603.01919v3}（第 3–5 节、表 3）；\href{https://arxiv.org/html/2604.08407v1}{UCSB／UCSD／Fuzzland，arXiv:2604.08407v1}；\href{https://arxiv.org/abs/2306.07899}{Veselovsky 等，arXiv:2306.07899}（第 3 节）。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{R1、R5} & \href{https://aws.amazon.com/startups/credits/}{AWS Activate 创业额度}；\href{https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan}{Anthropic 帮助中心关于 API 独立计费的说明}。 \\
+\addlinespace[1pt]
+\textbf{J1–J6、J10、J13–J15} & DOJ 公告：\href{https://www.justice.gov/opa/pr/us-citizens-and-chinese-nationals-arrested-exporting-artificial-intelligence-technology}{Janford Realtor}、\href{https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network}{Operation Gatekeeper}、\href{https://www.justice.gov/usao-cdca/pr/san-gabriel-man-arrested-federal-charges-alleging-he-smuggled-china-more-300-million}{Earthmade Computer}、\href{https://www.justice.gov/opa/pr/three-charged-conspiring-unlawfully-divert-cutting-edge-us-artificial-intelligence}{2026 年 3 月 Supermicro／Megaspeed}、\href{https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china}{2026 年 12 月替代起诉公告}、\href{https://www.justice.gov/opa/media/1476076/dl?inline=}{\emph{美国诉 Liaw 等人}替代起诉书 PDF}；\href{https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm}{BIS 临时最终规则 91 FR 74970–74999}（2026 年 11 月 19 日）；\href{https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-CEO-Transition/}{Nvidia CEO 过渡公告}（2026 年 11 月 12 日）；\href{https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director}{Nvidia 董事会恢复黄仁勋职务公告}（2026 年 11 月 23 日）；\href{https://www.mha.gov.sg/media-room/newsroom/singapore-investigations-into-alice-huang-huang-le-and-megaspeed-international-pte-ltd/}{新加坡 MHA 关于黄乐与 Megaspeed 调查声明}（2026 年）。 \\
+\addlinespace[1pt]
+\rowcolor{wash}
+\textbf{W5、W10–W11} & \href{https://scale.com/blog/scale-ai-announces-next-phase-of-company-evolution}{Scale AI 关于 Meta 投资的公告}与 \href{https://www.wsgr.com/print/v2/content/49050063/Wilson-Sonsini-Advises-Scale-AI-on-%2414.35-Billion-Investment-from-Meta.pdf}{Wilson Sonsini 交易公告（143.5 亿美元）}；\href{https://www.mercor.com/resources/experts/remote-ai-training-projects/}{Mercor 2026 年 12 月薪酬分析}；\href{https://app.outlier.ai/opportunities?category=pod%3Acoder}{Outlier 编程岗位}及\href{https://app.outlier.ai/opportunities/4486931005}{印度编程岗位}。 \\
+\addlinespace[1pt]
+\end{longtable}
+\end{ledger}
+\subsection{调查报道与行业估计（[T2]／[T3]）}
+\begin{itemize}
+\item
+\textbf{投资者简报与大陆标注}：\sourceid{A8}、\sourceid{D1}、\sourceid{D7}、\sourceid{D10}、\sourceid{D11}、\sourceid{D12}。
+\item
+\textbf{API 中转与订阅计费调整}：\sourceid{R2}、\sourceid{R3}、\sourceid{R4}。
+\item
+\textbf{硬件转运、离岸租赁及芯片限制下的蒸馏}：\sourceid{J7}、\sourceid{J8}、\sourceid{J9}、\sourceid{J11}、\sourceid{J12}。
+\item
+\textbf{西方作弊审计、账户转售、采购迁移与美国对华销售}：\sourceid{W1}、\sourceid{W2}、\sourceid{W3}、\sourceid{W4}、\sourceid{W6}、\sourceid{W7}、\sourceid{W8}、\sourceid{W9}、\sourceid{W12}。
+\end{itemize}
+
+\backmatter
+
+\nocite{*}
+
+\printbibliography[heading=bibintoc,title={参考文献}]
+
+\end{document}
