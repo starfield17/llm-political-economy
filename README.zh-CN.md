@@ -36,6 +36,8 @@
 | **05** | **落在微观指纹上的残影与反证账册**：反向对照 [`llm-osteology`](https://github.com/starfield17/llm-osteology) 的实测现象、三类污染分类法、未观测空白与推翻条件 | [05 · 微观残影、空白账册与反证条件](docs/zh/05_micro_bridge_and_falsification.md) | [05 · Micro-Level Shadows, Blanks & Falsification](docs/en/05_micro_bridge_and_falsification.md) |
 | **账册** | **61 条一手/二手核验来源总表**（`[A1]`–`[W12]` + `[G1]` + `[J13]`–`[J15]`） | — | [Master Evidence Ledger](docs/EVIDENCE_LEDGER.md) |
 
+> **番外随笔（Opinion · 非实证账本，不编入主专著 PDF）**：主线之外对 2026 前沿 AI 舆论场典型话语部落的个人病理观察，见 [番外 · 反实证部落：AI 舆论场里的赛博工业党与西方 Tankie](docs/essays/ai_discourse_tribes.zh-CN.md)。
+
 ---
 
 ### 核心定量坐标速览
